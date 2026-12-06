@@ -94,6 +94,7 @@
       .brand-title { font-size: 1.125rem; }
       .brand-sub { display: block; }
     }
+    .header-actions { display: flex; align-items: center; gap: 0.4rem; }
 
     /* Mode Switcher */
     .mode-nav {
@@ -214,6 +215,86 @@
       main { padding: 1.75rem 1rem; }
     }
     .stack { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    /* Start Menu Overlay */
+    .start-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .start-menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      max-width: 30rem;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+    .start-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .menu-section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .menu-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+    .menu-choice-btn {
+      padding: 0.65rem 0.5rem;
+      border-radius: 0.85rem;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .menu-choice-btn.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+    }
+    .menu-unit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+    }
+    .menu-start-btn {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border-radius: 0.95rem;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.25);
+    }
+    .menu-start-btn:hover { background: var(--indigo-dark); }
 
     /* Unit Badges */
     .badge {
@@ -523,9 +604,10 @@
     }
     body.theme-christmas .card-lg,
     body.theme-christmas .panel,
-    body.theme-christmas .card-front {
+    body.theme-christmas .card-front,
+    body.theme-christmas .start-menu-card {
       border-color: #f3d5d5;
-      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.06);
+      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.08);
     }
     body.theme-christmas .card-back {
       background: linear-gradient(135deg, #166534 0%, #991b1b 100%);
@@ -533,6 +615,14 @@
     body.theme-christmas .unit-pill.active {
       background: #166534;
       border-color: #166534;
+    }
+    body.theme-christmas .menu-start-btn {
+      background: linear-gradient(135deg, #b91c1c 0%, #15803d 100%);
+    }
+    body.theme-christmas .menu-choice-btn.active {
+      border-color: #b91c1c;
+      background: #fef2f2;
+      color: #991b1b;
     }
     body.theme-christmas .quiz-opt-btn:hover:not(:disabled) {
       background: #fef2f2;
@@ -551,6 +641,9 @@
       gap: 0.3rem;
       min-height: 32px;
       flex-shrink: 0;
+    }
+    .theme-toggle-btn.muted {
+      opacity: 0.6;
     }
     body.theme-christmas .theme-toggle-btn {
       background: #fef2f2;
@@ -598,6 +691,43 @@
 <body class="theme-christmas">
   <div class="snow-container" id="snow-container" aria-hidden="true"></div>
 
+  <!-- START MENU OVERLAY -->
+  <div id="start-menu" class="start-menu-backdrop" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="start-menu-card">
+      <div class="start-badge-row">
+        <span class="badge badge-u1">FlashCard-MeoMeo • Grade 11</span>
+        <button type="button" id="menu-sfx-btn" class="theme-toggle-btn">🔊 SFX: Bật</button>
+      </div>
+
+      <div>
+        <h2 id="menu-title" style="font-size:1.35rem; font-weight:800; line-height:1.25;">Chào mừng bạn quay lại! 🐾</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:0.25rem;">Chọn chế độ và Unit muốn ôn tập trước khi bắt đầu.</p>
+      </div>
+
+      <div>
+        <div class="menu-section-label">1. Chọn chế độ học</div>
+        <div class="menu-mode-grid" id="menu-mode-options">
+          <button type="button" data-menu-mode="quiz" class="menu-choice-btn active">📝 Trắc nghiệm</button>
+          <button type="button" data-menu-mode="flashcard" class="menu-choice-btn">🃏 Flashcard</button>
+          <button type="button" data-menu-mode="list" class="menu-choice-btn">📖 Bảng từ</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="menu-section-label">2. Chọn phạm vi từ vựng</div>
+        <div class="menu-unit-grid" id="menu-unit-options"></div>
+      </div>
+
+      <div style="display:flex; gap:0.55rem; margin-top:0.2rem;">
+        <button type="button" id="open-menu-later-btn" class="btn-sm" style="display:none;">Menu</button>
+        <button type="button" id="start-app-btn" class="menu-start-btn">
+          <span>Bắt đầu ngay</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="container header-top">
       <div class="brand">
@@ -608,9 +738,13 @@
           <h1 class="brand-title"><span id="brand-emoji">🎄</span> Tiếng Anh 11 Global Success</h1>
           <p class="brand-sub">Ôn tập từ vựng Unit 1 – Unit 4 • Merry Christmas!</p>
         </div>
-        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" title="Đổi giao diện">
-          <span id="theme-toggle-label">🎄 Noel</span>
-        </button>
+        <div class="header-actions">
+          <button type="button" id="open-menu-btn" class="theme-toggle-btn" title="Mở Menu chính">☰ Menu</button>
+          <button type="button" id="sfx-toggle-btn" class="theme-toggle-btn" title="Bật/tắt âm thanh click">🔊 SFX</button>
+          <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" title="Đổi giao diện">
+            <span id="theme-toggle-label">🎄 Noel</span>
+          </button>
+        </div>
       </div>
 
       <nav class="mode-nav" aria-label="Chế độ học">
@@ -1000,6 +1134,7 @@
 
     const STORAGE_KEY = "gs11_u1_u4_progress_v1";
     const THEME_KEY = "gs11_theme_v1";
+    const SFX_KEY = "gs11_sfx_v1";
 
     let state = {
       mode: "quiz",
@@ -1027,6 +1162,76 @@
     };
 
     let isChristmas = true;
+    let sfxEnabled = true;
+    let audioCtx = null;
+
+    function playClickSfx(kind = "click") {
+      if (!sfxEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        if (kind === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(580, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.11);
+        } else if (kind === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(150, now + 0.13);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.14);
+        } else if (kind === "flip") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.055);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.065);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.035);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.04);
+        }
+      } catch (e) {}
+    }
+
+    function applySfxUI() {
+      const hdrBtn = document.getElementById("sfx-toggle-btn");
+      const menuBtn = document.getElementById("menu-sfx-btn");
+      if (hdrBtn) {
+        hdrBtn.textContent = sfxEnabled ? "🔊 SFX" : "🔇 Tắt SFX";
+        hdrBtn.classList.toggle("muted", !sfxEnabled);
+      }
+      if (menuBtn) {
+        menuBtn.textContent = sfxEnabled ? "🔊 SFX: Bật" : "🔇 SFX: Tắt";
+        menuBtn.classList.toggle("muted", !sfxEnabled);
+      }
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      try { localStorage.setItem(SFX_KEY, sfxEnabled ? "on" : "off"); } catch (e) {}
+      applySfxUI();
+      if (sfxEnabled) playClickSfx("click");
+    }
 
     function initSnow() {
       const container = document.getElementById("snow-container");
@@ -1050,13 +1255,15 @@
       document.getElementById("brand-emoji").textContent = isChristmas ? "🎄" : "🎓";
     }
 
-    function loadTheme() {
+    function loadSettings() {
       try {
-        const saved = localStorage.getItem(THEME_KEY);
-        if (saved === "classic") isChristmas = false;
-        else isChristmas = true;
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        isChristmas = savedTheme !== "classic";
+        const savedSfx = localStorage.getItem(SFX_KEY);
+        sfxEnabled = savedSfx !== "off";
       } catch (e) {}
       applyTheme();
+      applySfxUI();
     }
 
     function loadProgress() {
@@ -1107,6 +1314,43 @@
       return meta ? meta.badge : "badge-pos";
     }
 
+    function renderStartMenu() {
+      document.querySelectorAll("#menu-mode-options .menu-choice-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.menuMode === state.mode);
+      });
+
+      const unitGrid = document.getElementById("menu-unit-options");
+      const reviewCount = VOCAB_DATA.filter(i => state.progress[i.id] === "review").length;
+      unitGrid.innerHTML = UNITS_META.map(u => {
+        const isActive = state.unitFilter === u.id;
+        const count = u.id === "all" ? VOCAB_DATA.length : u.id === "review" ? reviewCount : VOCAB_DATA.filter(i => i.unit === u.id).length;
+        return `<button type="button" data-menu-unit="${u.id}" class="menu-choice-btn ${isActive ? "active" : ""}">${u.label} (${count})</button>`;
+      }).join("");
+
+      unitGrid.querySelectorAll(".menu-choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          playClickSfx("click");
+          const val = btn.dataset.menuUnit;
+          state.unitFilter = (val === "all" || val === "review") ? val : Number(val);
+          renderStartMenu();
+        });
+      });
+    }
+
+    function openStartMenu() {
+      playClickSfx("click");
+      renderStartMenu();
+      document.getElementById("start-menu").classList.remove("hidden");
+    }
+
+    function closeStartMenuAndApply() {
+      playClickSfx("flip");
+      rebuildDeck();
+      if (state.mode === "quiz") startQuizSession();
+      document.getElementById("start-menu").classList.add("hidden");
+      renderAll();
+    }
+
     function renderUnitFilters() {
       const container = document.getElementById("unit-filters");
       const reviewCount = VOCAB_DATA.filter(i => state.progress[i.id] === "review").length;
@@ -1117,6 +1361,7 @@
       }).join("");
       container.querySelectorAll(".unit-pill").forEach(btn => {
         btn.addEventListener("click", () => {
+          playClickSfx("click");
           const val = btn.dataset.unit;
           state.unitFilter = (val === "all" || val === "review") ? val : Number(val);
           rebuildDeck();
@@ -1352,10 +1597,12 @@
       const isCorrect = selectedId === correctId;
 
       if (isCorrect) {
+        playClickSfx("correct");
         state.quiz.score += 1;
         state.quiz.streak += 1;
         state.progress[correctId] = "mastered";
       } else {
+        playClickSfx("wrong");
         state.quiz.streak = 0;
         state.progress[correctId] = "review";
         if (!state.quiz.wrongItems.some(w => w.id === correctId)) state.quiz.wrongItems.push(item);
@@ -1429,9 +1676,10 @@
         `;
       }).join("");
 
-      container.querySelectorAll(".list-speak-btn").forEach(btn => btn.addEventListener("click", () => speakWord(btn.dataset.speak)));
+      container.querySelectorAll(".list-speak-btn").forEach(btn => btn.addEventListener("click", () => { playClickSfx("click"); speakWord(btn.dataset.speak); }));
       container.querySelectorAll(".list-toggle-btn").forEach(btn => {
         btn.addEventListener("click", () => {
+          playClickSfx("click");
           const id = btn.dataset.toggleId;
           const cur = state.progress[id];
           if (!cur) state.progress[id] = "mastered";
@@ -1462,6 +1710,7 @@
     }
 
     function nextCard() {
+      playClickSfx("click");
       if (state.deck.length === 0) return;
       state.cardIndex = (state.cardIndex + 1) % state.deck.length;
       state.isFlipped = false;
@@ -1469,6 +1718,7 @@
     }
 
     function prevCard() {
+      playClickSfx("click");
       if (state.deck.length === 0) return;
       state.cardIndex = (state.cardIndex - 1 + state.deck.length) % state.deck.length;
       state.isFlipped = false;
@@ -1476,6 +1726,7 @@
     }
 
     function markCard(status) {
+      playClickSfx(status === "mastered" ? "correct" : "click");
       if (state.deck.length === 0) return;
       const item = state.deck[state.cardIndex];
       state.progress[item.id] = status;
@@ -1486,8 +1737,21 @@
       renderAll();
     }
 
+    document.querySelectorAll("#menu-mode-options .menu-choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playClickSfx("click");
+        state.mode = btn.dataset.menuMode;
+        renderStartMenu();
+      });
+    });
+    document.getElementById("menu-sfx-btn").addEventListener("click", toggleSfx);
+    document.getElementById("start-app-btn").addEventListener("click", closeStartMenuAndApply);
+    document.getElementById("open-menu-btn").addEventListener("click", openStartMenu);
+    document.getElementById("sfx-toggle-btn").addEventListener("click", toggleSfx);
+
     document.querySelectorAll(".mode-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        playClickSfx("click");
         state.mode = btn.dataset.mode;
         if (state.mode === "quiz" && state.quiz.queue.length === 0) startQuizSession();
         renderAll();
@@ -1511,47 +1775,59 @@
     }, { passive: true });
     fcInner.addEventListener("click", (e) => {
       if (e.target.closest("button")) return;
+      playClickSfx("flip");
       state.isFlipped = !state.isFlipped;
       renderFlashcard();
     });
 
-    document.getElementById("flip-card-btn").addEventListener("click", () => { state.isFlipped = !state.isFlipped; renderFlashcard(); });
+    document.getElementById("flip-card-btn").addEventListener("click", () => { playClickSfx("flip"); state.isFlipped = !state.isFlipped; renderFlashcard(); });
     document.getElementById("next-card-btn").addEventListener("click", nextCard);
     document.getElementById("prev-card-btn").addEventListener("click", prevCard);
     document.getElementById("mark-review-btn").addEventListener("click", () => markCard("review"));
     document.getElementById("mark-mastered-btn").addEventListener("click", () => markCard("mastered"));
-    document.getElementById("speak-front-btn").addEventListener("click", (e) => { e.stopPropagation(); if (state.deck[state.cardIndex]) speakWord(state.deck[state.cardIndex].word); });
-    document.getElementById("speak-back-btn").addEventListener("click", (e) => { e.stopPropagation(); if (state.deck[state.cardIndex]) speakWord(state.deck[state.cardIndex].word); });
+    document.getElementById("speak-front-btn").addEventListener("click", (e) => { e.stopPropagation(); playClickSfx("click"); if (state.deck[state.cardIndex]) speakWord(state.deck[state.cardIndex].word); });
+    document.getElementById("speak-back-btn").addEventListener("click", (e) => { e.stopPropagation(); playClickSfx("click"); if (state.deck[state.cardIndex]) speakWord(state.deck[state.cardIndex].word); });
     document.getElementById("shuffle-btn").addEventListener("click", () => {
+      playClickSfx("click");
       state.deck = [...state.deck].sort(() => Math.random() - 0.5);
       state.cardIndex = 0; state.isFlipped = false; renderFlashcard();
     });
-    document.getElementById("swap-dir-btn").addEventListener("click", () => { state.enToVi = !state.enToVi; state.isFlipped = false; renderFlashcard(); });
-    document.getElementById("back-to-all-btn").addEventListener("click", () => { state.unitFilter = "all"; rebuildDeck(); renderAll(); });
+    document.getElementById("swap-dir-btn").addEventListener("click", () => { playClickSfx("click"); state.enToVi = !state.enToVi; state.isFlipped = false; renderFlashcard(); });
+    document.getElementById("back-to-all-btn").addEventListener("click", () => { playClickSfx("click"); state.unitFilter = "all"; rebuildDeck(); renderAll(); });
 
-    document.getElementById("quiz-next-btn").addEventListener("click", () => { state.quiz.qIndex += 1; loadQuizQuestion(); });
-    document.getElementById("quiz-restart-btn").addEventListener("click", startQuizSession);
-    document.getElementById("summary-retry-btn").addEventListener("click", startQuizSession);
+    document.getElementById("quiz-next-btn").addEventListener("click", () => { playClickSfx("click"); state.quiz.qIndex += 1; loadQuizQuestion(); });
+    document.getElementById("quiz-restart-btn").addEventListener("click", () => { playClickSfx("click"); startQuizSession(); });
+    document.getElementById("summary-retry-btn").addEventListener("click", () => { playClickSfx("click"); startQuizSession(); });
     document.getElementById("summary-review-flashcard-btn").addEventListener("click", () => {
+      playClickSfx("click");
       state.unitFilter = "review"; state.mode = "flashcard"; rebuildDeck(); renderAll();
     });
-    document.getElementById("quiz-type-select").addEventListener("change", (e) => { state.quiz.type = e.target.value; startQuizSession(); });
-    document.getElementById("quiz-length-select").addEventListener("change", (e) => { state.quiz.lengthPref = e.target.value; startQuizSession(); });
-    document.getElementById("quiz-speak-btn").addEventListener("click", () => { if (state.quiz.currentItem) speakWord(state.quiz.currentItem.word); });
+    document.getElementById("quiz-type-select").addEventListener("change", (e) => { playClickSfx("click"); state.quiz.type = e.target.value; startQuizSession(); });
+    document.getElementById("quiz-length-select").addEventListener("change", (e) => { playClickSfx("click"); state.quiz.lengthPref = e.target.value; startQuizSession(); });
+    document.getElementById("quiz-speak-btn").addEventListener("click", () => { playClickSfx("click"); if (state.quiz.currentItem) speakWord(state.quiz.currentItem.word); });
 
     document.getElementById("list-search").addEventListener("input", (e) => { state.searchQuery = e.target.value; renderWordList(); });
-    document.getElementById("reset-progress-btn").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("hidden"));
-    document.getElementById("cancel-reset-btn").addEventListener("click", () => document.getElementById("reset-modal").classList.add("hidden"));
+    document.getElementById("reset-progress-btn").addEventListener("click", () => { playClickSfx("click"); document.getElementById("reset-modal").classList.remove("hidden"); });
+    document.getElementById("cancel-reset-btn").addEventListener("click", () => { playClickSfx("click"); document.getElementById("reset-modal").classList.add("hidden"); });
     document.getElementById("confirm-reset-btn").addEventListener("click", () => {
+      playClickSfx("click");
       state.progress = {}; saveProgress();
       document.getElementById("reset-modal").classList.add("hidden");
       rebuildDeck(); renderAll();
     });
 
     document.addEventListener("keydown", (e) => {
+      const menuOpen = !document.getElementById("start-menu").classList.contains("hidden");
+      if (menuOpen) {
+        if (e.code === "Enter" || e.code === "Space") {
+          e.preventDefault();
+          closeStartMenuAndApply();
+        }
+        return;
+      }
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
       if (state.mode === "flashcard") {
-        if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); state.isFlipped = !state.isFlipped; renderFlashcard(); }
+        if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); playClickSfx("flip"); state.isFlipped = !state.isFlipped; renderFlashcard(); }
         else if (e.code === "ArrowRight") { e.preventDefault(); nextCard(); }
         else if (e.code === "ArrowLeft") { e.preventDefault(); prevCard(); }
         else if (e.key === "1") markCard("review");
@@ -1562,22 +1838,24 @@
         const idx = keyMap[e.key.toLowerCase()];
         if (idx !== undefined && !state.quiz.answered && state.quiz.options[idx]) handleQuizAnswer(state.quiz.options[idx].id);
         else if ((e.code === "Enter" || e.code === "Space") && state.quiz.answered) {
-          e.preventDefault(); state.quiz.qIndex += 1; loadQuizQuestion();
+          e.preventDefault(); playClickSfx("click"); state.quiz.qIndex += 1; loadQuizQuestion();
         } else if (e.key.toLowerCase() === "s" && state.quiz.currentItem) speakWord(state.quiz.currentItem.word);
       }
     });
 
     document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      playClickSfx("click");
       isChristmas = !isChristmas;
       try { localStorage.setItem(THEME_KEY, isChristmas ? "christmas" : "classic"); } catch (e) {}
       applyTheme();
     });
 
     initSnow();
-    loadTheme();
+    loadSettings();
     loadProgress();
     rebuildDeck();
     renderAll();
+    renderStartMenu();
   </script>
 </body>
 </html>
