@@ -8,6 +8,8 @@ on:
 jobs:
   build-exe:
     runs-on: windows-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Tải mã nguồn
@@ -32,3 +34,13 @@ jobs:
         with:
           name: FlashCard-MeoMeo-Windows
           path: dist/FlashCard-MeoMeo.exe
+
+      - name: Đăng bản build mới nhất lên GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: FlashCard-MeoMeo Latest
+          files: dist/FlashCard-MeoMeo.exe
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
