@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Ôn Thi Tiếng Anh 11 Global Success (Unit 1 – Unit 4)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --indigo: #4f46e5;
+      --indigo-dark: #4338ca;
+      --indigo-soft: #eef2ff;
+      --emerald: #10b981;
+      --emerald-soft: #ecfdf5;
+      --emerald-text: #047857;
+      --amber-soft: #fffbeb;
+      --amber-text: #92400e;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-text: #9f1239;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.5;
+    }
+    button, select, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
+    .icon { width: 1rem; height: 1rem; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .icon-lg { width: 1.35rem; height: 1.35rem; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
+    }
+    @media (min-width: 640px) {
+      header { position: sticky; top: 0; }
+    }
+    .container {
+      max-width: 64rem;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 0.875rem;
+    }
+    .header-top {
+      padding: 0.65rem 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    @media (min-width: 640px) {
+      .header-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+      }
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
+    .brand-icon {
+      width: 2.35rem; height: 2.35rem;
+      border-radius: 0.75rem;
+      background: var(--indigo);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .brand-title { font-size: 1rem; font-weight: 700; line-height: 1.25; }
+    .brand-sub { font-size: 0.75rem; color: var(--muted); display: none; }
+    @media (min-width: 640px) {
+      .brand-title { font-size: 1.125rem; }
+      .brand-sub { display: block; }
+    }
+
+    /* Mode Switcher */
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #f1f5f9;
+      padding: 0.25rem;
+      border-radius: 0.75rem;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .mode-nav { display: flex; width: auto; }
+    }
+    .mode-btn {
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+      min-height: 38px;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--indigo-dark);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    /* Filters & Progress */
+    .header-filters {
+      padding: 0 0.875rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .unit-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 2px;
+    }
+    .unit-pills::-webkit-scrollbar { display: none; }
+    .unit-pill {
+      flex-shrink: 0;
+      padding: 0.38rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+      min-height: 34px;
+    }
+    .unit-pill.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+    .unit-pill-count {
+      padding: 0.1rem 0.4rem;
+      border-radius: 9999px;
+      font-size: 0.65rem;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .unit-pill.active .unit-pill-count {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: #475569;
+    }
+    .progress-track {
+      flex: 1;
+      height: 0.5rem;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald);
+      transition: width 0.3s ease;
+    }
+    .reset-btn {
+      color: var(--muted);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.4rem;
+    }
+    .reset-btn:hover { color: var(--rose); }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 1.15rem 0.875rem;
+    }
+    @media (min-width: 640px) {
+      main { padding: 1.75rem 1rem; }
+    }
+    .stack { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    /* Unit Badges */
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      display: inline-block;
+    }
+    .badge-u1 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .badge-u2 { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .badge-u3 { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+    .badge-u4 { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .badge-pos { background: #f1f5f9; color: #475569; font-weight: 600; }
+
+    /* Cards & Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1rem;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .card-lg {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 1.25rem;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+    }
+    @media (min-width: 640px) {
+      .card-lg { padding: 2rem; }
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .btn-sm {
+      padding: 0.45rem 0.75rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 36px;
+    }
+    .btn-sm:hover { background: #f8fafc; }
+    .btn-primary {
+      padding: 0.6rem 1.15rem;
+      background: var(--indigo);
+      color: #fff;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+    }
+    .btn-primary:hover { background: var(--indigo-dark); }
+
+    /* 3D Flashcard */
+    .perspective-1200 { perspective: 1200px; }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+    @media (min-width: 640px) { .flashcard-inner { min-height: 370px; } }
+    .flashcard-inner.rotate-y-180 { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.07);
+    }
+    @media (min-width: 640px) { .card-face { padding: 2rem; } }
+    .card-front {
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+      color: #fff;
+    }
+    .fc-center { text-align: center; margin: auto 0; padding: 0.75rem 0; }
+    .fc-word { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; word-break: break-word; }
+    @media (min-width: 640px) { .fc-word { font-size: 2.35rem; } }
+    .fc-ipa { font-size: 1rem; color: var(--indigo); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 0.35rem; }
+    .speak-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.9rem; border-radius: 9999px;
+      background: var(--indigo-soft); color: var(--indigo-dark);
+      font-size: 0.8rem; font-weight: 600; margin-top: 0.75rem;
+      min-height: 38px;
+    }
+    .speak-pill-light {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.35rem 0.75rem; border-radius: 9999px;
+      background: rgba(255,255,255,0.18); color: #fff;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .fc-example-box {
+      margin: 0.85rem auto 0;
+      max-width: 34rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+      text-align: left;
+    }
+    .fc-hint { text-align: center; font-size: 0.75rem; color: #94a3b8; }
+    .fc-actions-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .btn-review {
+      padding: 0.75rem; border-radius: 1rem;
+      background: var(--amber-soft); border: 1px solid #fde68a; color: var(--amber-text);
+      font-weight: 700; font-size: 0.875rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 46px;
+    }
+    .btn-mastered {
+      padding: 0.75rem; border-radius: 1rem;
+      background: var(--emerald-soft); border: 1px solid #a7f3d0; color: var(--emerald-text);
+      font-weight: 700; font-size: 0.875rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 46px;
+    }
+    .fc-nav-row { display: flex; align-items: center; gap: 0.6rem; }
+    .fc-nav-btn {
+      flex: 1; padding: 0.65rem 0.85rem; border-radius: 0.75rem;
+      background: #fff; border: 1px solid var(--border); color: #334155;
+      font-weight: 600; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+      min-height: 44px;
+    }
+
+    /* Quiz */
+    .quiz-stats {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .quiz-metrics { display: flex; align-items: center; gap: 0.85rem; }
+    .metric-label { font-size: 0.7rem; color: var(--muted); }
+    .metric-val { font-size: 1.05rem; font-weight: 800; }
+    .divider-v { width: 1px; height: 2rem; background: var(--border); }
+    .quiz-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .select-pill {
+      padding: 0.4rem 0.65rem;
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      border-radius: 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      min-height: 36px;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+    @media (min-width: 640px) {
+      .quiz-options-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.15s;
+      min-height: 52px;
+      word-break: break-word;
+    }
+    .quiz-opt-btn:hover:not(:disabled) { background: var(--indigo-soft); border-color: #a5b4fc; }
+    .quiz-opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: #065f46; }
+    .quiz-opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-text); }
+    .quiz-opt-btn.dimmed { opacity: 0.55; }
+    .opt-letter {
+      width: 1.75rem; height: 1.75rem;
+      border-radius: 0.5rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.75rem; font-weight: 700; color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .feedback-box {
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.875rem;
+      border: 1px solid;
+    }
+    .feedback-ok { background: var(--emerald-soft); border-color: #a7f3d0; color: #065f46; }
+    .feedback-err { background: var(--rose-soft); border-color: #fecdd3; color: var(--rose-text); }
+
+    /* Summary */
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; text-align: center;
+    }
+    .summary-stat {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 1rem; padding: 0.75rem;
+    }
+    .wrong-grid {
+      display: grid; grid-template-columns: 1fr; gap: 0.55rem; max-height: 16rem; overflow-y: auto;
+    }
+    @media (min-width: 640px) { .wrong-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* Word List */
+    .search-wrap { position: relative; flex: 1; min-width: 220px; }
+    .search-icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none; }
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 0.9rem 0.65rem 2.35rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      font-size: 0.9rem;
+      min-height: 44px;
+    }
+    .word-grid {
+      display: grid; grid-template-columns: 1fr; gap: 0.7rem;
+    }
+    @media (min-width: 768px) { .word-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(15,23,42,0.5);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-box {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 1.25rem; max-width: 24rem; width: 100%;
+      padding: 1.35rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+    }
+    .kbd-hint { display: none; }
+    @media (min-width: 640px) {
+      .kbd-hint { display: flex; align-items: center; justify-content: center; gap: 1rem; font-size: 0.75rem; color: #94a3b8; }
+      .sm-inline { display: inline !important; }
+      .sm-hidden { display: none !important; }
+    }
+    @media (max-width: 639px) {
+      .sm-inline { display: none !important; }
+      .sm-hidden { display: inline !important; }
+    }
+    kbd {
+      padding: 0.1rem 0.35rem; background: #fff; border: 1px solid var(--border);
+      border-radius: 0.3rem; color: #475569; font-size: 0.7rem;
+    }
+
+    /* Christmas Day Theme */
+    body.theme-christmas {
+      --bg: #fdf8f5;
+      --surface: #ffffff;
+      --border: #f3d5d5;
+      --text: #1c1917;
+      --muted: #78716c;
+      --indigo: #b91c1c;
+      --indigo-dark: #991b1b;
+      --indigo-soft: #fef2f2;
+      --emerald: #15803d;
+      --emerald-soft: #f0fdf4;
+      --emerald-text: #166534;
+      background: linear-gradient(180deg, #fff5f5 0%, #fefce8 50%, #f0fdf4 100%);
+    }
+    body.theme-christmas header {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 2px solid #fecaca;
+    }
+    body.theme-christmas .brand-icon {
+      background: linear-gradient(135deg, #b91c1c 0%, #166534 100%);
+    }
+    body.theme-christmas .mode-nav {
+      background: #fef2f2;
+    }
+    body.theme-christmas .mode-btn.active {
+      color: #b91c1c;
+    }
+    body.theme-christmas .card-lg,
+    body.theme-christmas .panel,
+    body.theme-christmas .card-front {
+      border-color: #f3d5d5;
+      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.06);
+    }
+    body.theme-christmas .card-back {
+      background: linear-gradient(135deg, #166534 0%, #991b1b 100%);
+    }
+    body.theme-christmas .unit-pill.active {
+      background: #166534;
+      border-color: #166534;
+    }
+    body.theme-christmas .quiz-opt-btn:hover:not(:disabled) {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .theme-toggle-btn {
+      padding: 0.35rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-height: 32px;
+      flex-shrink: 0;
+    }
+    body.theme-christmas .theme-toggle-btn {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    /* Falling Snowflakes */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 40;
+      display: none;
+    }
+    body.theme-christmas .snow-container {
+      display: block;
+    }
+    .snowflake {
+      position: absolute;
+      top: -1.5rem;
+      color: #dc2626;
+      opacity: 0.28;
+      font-size: 1rem;
+      user-select: none;
+      animation: snowfall linear infinite;
+    }
+    .snowflake.alt {
+      color: #16a34a;
+      opacity: 0.25;
+    }
+    .snowflake.gold {
+      color: #ca8a04;
+      opacity: 0.3;
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(-2rem) rotate(0deg); }
+      100% { transform: translateY(105vh) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake { animation: none; display: none; }
+    }
+  </style>
+</head>
+<body class="theme-christmas">
+  <div class="snow-container" id="snow-container" aria-hidden="true"></div>
+
+  <header>
+    <div class="container header-top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div style="flex:1;">
+          <h1 class="brand-title"><span id="brand-emoji">🎄</span> Tiếng Anh 11 Global Success</h1>
+          <p class="brand-sub">Ôn tập từ vựng Unit 1 – Unit 4 • Merry Christmas!</p>
+        </div>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" title="Đổi giao diện">
+          <span id="theme-toggle-label">🎄 Noel</span>
+        </button>
+      </div>
+
+      <nav class="mode-nav" aria-label="Chế độ học">
+        <button type="button" data-mode="flashcard" class="mode-btn">Flashcard</button>
+        <button type="button" data-mode="quiz" class="mode-btn active">Trắc nghiệm</button>
+        <button type="button" data-mode="list" class="mode-btn">Bảng từ</button>
+      </nav>
+    </div>
+
+    <div class="container header-filters">
+      <div class="unit-pills" id="unit-filters"></div>
+      <div class="progress-row">
+        <div class="progress-track">
+          <div id="mastery-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <span id="mastery-text" style="font-weight:600; white-space:nowrap;">0 / 0 đã thuộc</span>
+        <button type="button" id="reset-progress-btn" class="reset-btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Đặt lại</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- MODE 1: FLASHCARD -->
+    <section id="view-flashcard" class="hidden stack">
+      <div class="toolbar">
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <span id="card-counter" class="btn-sm" style="cursor:default;">1 / 30</span>
+          <span id="card-status-badge" class="badge hidden"></span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.45rem;">
+          <button type="button" id="swap-dir-btn" class="btn-sm">
+            <span id="swap-dir-label">Anh → Việt</span>
+          </button>
+          <button type="button" id="shuffle-btn" class="btn-sm">
+            <span>Trộn thẻ</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="flashcard-empty" class="hidden card-lg" style="text-align:center;">
+        <h2 style="font-size:1.15rem; font-weight:700; margin-bottom:0.4rem;">Không có từ nào cần ôn lại!</h2>
+        <p style="font-size:0.875rem; color:var(--muted); margin-bottom:1rem;">Bạn chưa đánh dấu từ nào là "Chưa thuộc" hoặc đã nắm vững toàn bộ danh sách hiện tại.</p>
+        <button type="button" id="back-to-all-btn" class="btn-primary">Xem tất cả từ vựng</button>
+      </div>
+
+      <div id="flashcard-stage" class="perspective-1200">
+        <div id="flashcard-inner" class="flashcard-inner">
+          <div class="card-face card-front">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+              <span id="front-unit-badge" class="badge badge-u1">Unit 1</span>
+              <span id="front-pos-badge" class="badge badge-pos">noun</span>
+            </div>
+            <div class="fc-center">
+              <div id="front-main-text" class="fc-word">antibiotic</div>
+              <div id="front-sub-text" class="fc-ipa">/ˌæntɪbaɪˈɒtɪk/</div>
+              <div>
+                <button type="button" id="speak-front-btn" class="speak-pill">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <span>Nghe phát âm</span>
+                </button>
+              </div>
+            </div>
+            <div class="fc-hint">
+              <span class="sm-inline">Nhấn vào thẻ hoặc phím Space để lật xem nghĩa</span>
+              <span class="sm-hidden">Chạm để lật • Vuốt trái/phải để đổi thẻ</span>
+            </div>
+          </div>
+
+          <div class="card-face card-back">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+              <span id="back-unit-badge" class="badge" style="background:rgba(255,255,255,0.18); color:#fff;">Unit 1</span>
+              <button type="button" id="speak-back-btn" class="speak-pill-light">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span>Phát âm</span>
+              </button>
+            </div>
+            <div class="fc-center">
+              <div id="back-main-text" style="font-size:1.65rem; font-weight:800; line-height:1.3;">thuốc kháng sinh</div>
+              <div id="back-sub-text" style="font-size:0.875rem; color:#e0e7ff; font-family:monospace; margin-top:0.35rem;"></div>
+              <div class="fc-example-box">
+                <p id="back-example-en" style="font-size:0.9rem; font-weight:500;"></p>
+                <p id="back-example-vi" style="font-size:0.8rem; color:#e0e7ff; margin-top:0.25rem;"></p>
+              </div>
+            </div>
+            <div style="text-align:center; font-size:0.75rem; color:#c7d2fe;">Chạm vào thẻ để quay lại mặt trước</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="flashcard-controls" class="stack" style="gap:0.65rem;">
+        <div class="fc-actions-2">
+          <button type="button" id="mark-review-btn" class="btn-review">Chưa thuộc (1)</button>
+          <button type="button" id="mark-mastered-btn" class="btn-mastered">Đã thuộc (2)</button>
+        </div>
+        <div class="fc-nav-row">
+          <button type="button" id="prev-card-btn" class="fc-nav-btn">‹ Thẻ trước</button>
+          <button type="button" id="flip-card-btn" class="btn-primary">Lật thẻ</button>
+          <button type="button" id="next-card-btn" class="fc-nav-btn">Thẻ sau ›</button>
+        </div>
+      </div>
+
+      <div class="kbd-hint">
+        <span><kbd>Space</kbd> Lật</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> Chuyển thẻ</span>
+        <span><kbd>1</kbd> Chưa thuộc</span>
+        <span><kbd>2</kbd> Đã thuộc</span>
+        <span><kbd>S</kbd> Phát âm</span>
+      </div>
+    </section>
+
+    <!-- MODE 2: QUIZ -->
+    <section id="view-quiz" class="stack">
+      <div class="panel" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <div class="quiz-stats">
+          <div class="quiz-metrics">
+            <div>
+              <div class="metric-label">Tiến độ</div>
+              <div id="quiz-progress-label" class="metric-val">Câu 1 / 10</div>
+            </div>
+            <div class="divider-v"></div>
+            <div>
+              <div class="metric-label">Điểm số</div>
+              <div id="quiz-score" class="metric-val" style="color:var(--indigo);">0 / 0</div>
+            </div>
+            <div class="divider-v"></div>
+            <div>
+              <div class="metric-label">Chuỗi đúng</div>
+              <div id="quiz-streak" class="metric-val" style="color:#f59e0b;">0 🔥</div>
+            </div>
+          </div>
+          <div class="quiz-controls">
+            <select id="quiz-type-select" class="select-pill" aria-label="Kiểu câu hỏi">
+              <option value="en-vi">Hỏi: Anh → Việt</option>
+              <option value="vi-en">Hỏi: Việt → Anh</option>
+              <option value="cloze">Điền từ vào câu</option>
+            </select>
+            <select id="quiz-length-select" class="select-pill" aria-label="Số câu hỏi">
+              <option value="10">10 câu</option>
+              <option value="20">20 câu</option>
+              <option value="all">Tất cả</option>
+            </select>
+            <button type="button" id="quiz-restart-btn" class="select-pill" style="background:var(--indigo-soft); color:var(--indigo-dark);">Làm bài mới</button>
+          </div>
+        </div>
+        <div class="progress-track" style="height:0.38rem;">
+          <div id="quiz-progress-bar" class="progress-fill" style="background:var(--indigo); width:0%;"></div>
+        </div>
+      </div>
+
+      <div id="quiz-card" class="card-lg stack" style="gap:1.25rem;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span id="quiz-unit-badge" class="badge badge-u1">Unit 1</span>
+          <button type="button" id="quiz-speak-btn" class="btn-sm" style="border-radius:9999px;">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span>Nghe</span>
+          </button>
+        </div>
+
+        <div style="text-align:center; padding:0.35rem 0;">
+          <p id="quiz-prompt-label" style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; color:#94a3b8; margin-bottom:0.4rem;">Chọn đáp án đúng nhất</p>
+          <h2 id="quiz-question" style="font-size:1.65rem; font-weight:800; line-height:1.3;"></h2>
+          <p id="quiz-sub" style="font-size:0.9rem; color:var(--indigo); font-family:monospace; margin-top:0.35rem;"></p>
+        </div>
+
+        <div id="quiz-options" class="quiz-options-grid"></div>
+
+        <div id="quiz-feedback" class="hidden feedback-box"></div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <span class="sm-inline" style="font-size:0.75rem; color:#94a3b8;">Phím <kbd>A–D</kbd> hoặc <kbd>1–4</kbd> để chọn, <kbd>Enter</kbd> qua câu</span>
+          <button type="button" id="quiz-next-btn" class="hidden btn-primary" style="margin-left:auto;">
+            <span id="quiz-next-label">Câu tiếp theo</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="hidden card-lg stack" style="gap:1.25rem;">
+        <div style="text-align:center;">
+          <h2 style="font-size:1.4rem; font-weight:800;">Hoàn thành bài kiểm tra! 🎉</h2>
+          <p id="quiz-summary-subtitle" style="font-size:0.9rem; color:var(--muted); margin-top:0.25rem;"></p>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-stat">
+            <div class="metric-label">Số câu đúng</div>
+            <div id="summary-correct" class="metric-val" style="color:var(--emerald); font-size:1.35rem;">0</div>
+          </div>
+          <div class="summary-stat">
+            <div class="metric-label">Số câu sai</div>
+            <div id="summary-wrong" class="metric-val" style="color:var(--rose); font-size:1.35rem;">0</div>
+          </div>
+          <div class="summary-stat">
+            <div class="metric-label">Độ chính xác</div>
+            <div id="summary-accuracy" class="metric-val" style="color:var(--indigo); font-size:1.35rem;">0%</div>
+          </div>
+        </div>
+        <div id="summary-wrong-section" class="hidden stack" style="gap:0.6rem;">
+          <h3 style="font-size:0.9rem; font-weight:700;">Các từ bạn cần ôn lại:</h3>
+          <div id="summary-wrong-list" class="wrong-grid"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem;">
+          <button type="button" id="summary-retry-btn" class="btn-primary">Làm bài kiểm tra mới</button>
+          <button type="button" id="summary-review-flashcard-btn" class="hidden btn-review" style="padding:0.6rem 1.15rem;">Ôn các từ sai bằng Flashcard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: WORD LIST -->
+    <section id="view-list" class="hidden stack">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="list-search" class="search-input" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..." />
+        </div>
+        <div id="list-count" style="font-size:0.75rem; font-weight:600; color:var(--muted);"></div>
+      </div>
+      <div id="word-list-container" class="word-grid"></div>
+    </section>
+
+  </main>
+
+  <div id="reset-modal" class="hidden modal-backdrop">
+    <div class="modal-box stack" style="gap:0.9rem;">
+      <h3 style="font-size:1rem; font-weight:700; color:var(--rose-text);">Đặt lại tiến độ ôn tập?</h3>
+      <p style="font-size:0.875rem; color:#475569;">Toàn bộ trạng thái "Đã thuộc" và "Chưa thuộc" của bạn sẽ được xóa để bắt đầu lại từ đầu.</p>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button type="button" id="cancel-reset-btn" class="btn-sm">Hủy</button>
+        <button type="button" id="confirm-reset-btn" class="btn-primary" style="background:var(--rose); min-height:38px; padding:0.45rem 1rem;">Đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VOCAB_DATA = [
+      // UNIT 1: A Long and Healthy Life
+      { id: "u1-1", unit: 1, word: "antibiotic", pos: "n", ipa: "/ˌæntɪbaɪˈɒtɪk/", meaning: "thuốc kháng sinh", exEn: "Doctors use antibiotics to treat bacterial infections.", exVi: "Bác sĩ dùng thuốc kháng sinh để điều trị nhiễm khuẩn." },
+      { id: "u1-2", unit: 1, word: "bacteria", pos: "n", ipa: "/bækˈtɪəriə/", meaning: "vi khuẩn", exEn: "Not all bacteria are harmful to human health.", exVi: "Không phải tất cả vi khuẩn đều có hại cho sức khỏe con người." },
+      { id: "u1-3", unit: 1, word: "balanced", pos: "adj", ipa: "/ˈbælənst/", meaning: "cân đối, cân bằng", exEn: "A balanced diet gives your body the nutrients it needs.", exVi: "Chế độ ăn cân bằng cung cấp cho cơ thể các chất dinh dưỡng cần thiết." },
+      { id: "u1-4", unit: 1, word: "cut down on", pos: "phr.v", ipa: "/ˌkʌt ˈdaʊn ɒn/", meaning: "cắt giảm", exEn: "You should cut down on sugar and fast food.", exVi: "Bạn nên cắt giảm đường và đồ ăn nhanh." },
+      { id: "u1-5", unit: 1, word: "diameter", pos: "n", ipa: "/daɪˈæmɪtə(r)/", meaning: "đường kính", exEn: "Scientists measured the diameter of the virus under a microscope.", exVi: "Các nhà khoa học đo đường kính của vi-rút dưới kính hiển vi." },
+      { id: "u1-6", unit: 1, word: "disease", pos: "n", ipa: "/dɪˈziːz/", meaning: "bệnh tật", exEn: "Regular exercise helps reduce the risk of heart disease.", exVi: "Tập thể dục đều đặn giúp giảm nguy cơ mắc bệnh tim." },
+      { id: "u1-7", unit: 1, word: "energy", pos: "n", ipa: "/ˈenədʒi/", meaning: "năng lượng", exEn: "Getting enough sleep gives you energy for the whole day.", exVi: "Ngủ đủ giấc mang lại năng lượng cho cả ngày." },
+      { id: "u1-8", unit: 1, word: "examine", pos: "v", ipa: "/ɪɡˈzæmɪn/", meaning: "kiểm tra, khám bệnh", exEn: "The doctor examined the patient carefully.", exVi: "Bác sĩ đã khám cho bệnh nhân một cách cẩn thận." },
+      { id: "u1-9", unit: 1, word: "fitness", pos: "n", ipa: "/ˈfɪtnəs/", meaning: "sự khỏe khoắn, thể lực", exEn: "Jogging every morning improves your physical fitness.", exVi: "Chạy bộ mỗi sáng giúp cải thiện thể lực của bạn." },
+      { id: "u1-10", unit: 1, word: "food poisoning", pos: "n.p", ipa: "/ˈfuːd ˌpɔɪzənɪŋ/", meaning: "ngộ độc thực phẩm", exEn: "Eating raw or spoiled food can cause food poisoning.", exVi: "Ăn thực phẩm sống hoặc ôi thiu có thể gây ngộ độc thực phẩm." },
+      { id: "u1-11", unit: 1, word: "germ", pos: "n", ipa: "/dʒɜːm/", meaning: "vi trùng, mầm bệnh", exEn: "Wash your hands with soap to kill germs.", exVi: "Hãy rửa tay bằng xà phòng để diệt vi trùng." },
+      { id: "u1-12", unit: 1, word: "give up", pos: "phr.v", ipa: "/ˌɡɪv ˈʌp/", meaning: "từ bỏ", exEn: "He decided to give up staying up late.", exVi: "Anh ấy quyết định từ bỏ thói quen thức khuya." },
+      { id: "u1-13", unit: 1, word: "healthy lifestyle", pos: "n.p", ipa: "/ˈhelθi ˈlaɪfstaɪl/", meaning: "lối sống lành mạnh", exEn: "A healthy lifestyle includes good nutrition and daily exercise.", exVi: "Lối sống lành mạnh bao gồm dinh dưỡng tốt và tập thể dục hằng ngày." },
+      { id: "u1-14", unit: 1, word: "illness", pos: "n", ipa: "/ˈɪlnəs/", meaning: "sự ốm đau, bệnh", exEn: "She recovered quickly from a minor illness.", exVi: "Cô ấy nhanh chóng hồi phục sau một trận ốm nhẹ." },
+      { id: "u1-15", unit: 1, word: "immune system", pos: "n.p", ipa: "/ɪˈmjuːn ˈsɪstəm/", meaning: "hệ miễn dịch", exEn: "Vitamin C helps strengthen your immune system.", exVi: "Vitamin C giúp tăng cường hệ miễn dịch của bạn." },
+      { id: "u1-16", unit: 1, word: "infection", pos: "n", ipa: "/ɪnˈfekʃn/", meaning: "sự lây nhiễm, nhiễm trùng", exEn: "Clean the wound to prevent infection.", exVi: "Hãy rửa sạch vết thương để tránh nhiễm trùng." },
+      { id: "u1-17", unit: 1, word: "ingredient", pos: "n", ipa: "/ɪnˈɡriːdiənt/", meaning: "thành phần, nguyên liệu", exEn: "Fresh vegetables are the main ingredient in this salad.", exVi: "Rau tươi là nguyên liệu chính trong món salad này." },
+      { id: "u1-18", unit: 1, word: "life expectancy", pos: "n.p", ipa: "/ˈlaɪf ɪkˌspektənsi/", meaning: "tuổi thọ trung bình", exEn: "Better healthcare has increased life expectancy worldwide.", exVi: "Chăm sóc y tế tốt hơn đã làm tăng tuổi thọ trên toàn thế giới." },
+      { id: "u1-19", unit: 1, word: "longevity", pos: "n", ipa: "/lɒnˈdʒevəti/", meaning: "tuổi thọ, sự trường thọ", exEn: "Good habits and low stress contribute to longevity.", exVi: "Thói quen tốt và ít căng thẳng góp phần vào sự trường thọ." },
+      { id: "u1-20", unit: 1, word: "muscle", pos: "n", ipa: "/ˈmʌsl/", meaning: "cơ bắp", exEn: "Lifting weights helps build strong muscles.", exVi: "Nâng tạ giúp xây dựng cơ bắp săn chắc." },
+      { id: "u1-21", unit: 1, word: "nutrient", pos: "n", ipa: "/ˈnjuːtriənt/", meaning: "chất dinh dưỡng", exEn: "Fruits and vegetables are rich in essential nutrients.", exVi: "Trái cây và rau củ rất giàu các chất dinh dưỡng thiết yếu." },
+      { id: "u1-22", unit: 1, word: "organism", pos: "n", ipa: "/ˈɔːɡənɪzəm/", meaning: "sinh vật, thực thể sống", exEn: "Bacteria are tiny living organisms.", exVi: "Vi khuẩn là những sinh vật sống nhỏ bé." },
+      { id: "u1-23", unit: 1, word: "press-up", pos: "n", ipa: "/ˈpres ʌp/", meaning: "động tác chống đẩy / hít đất", exEn: "He does twenty press-ups every morning.", exVi: "Anh ấy tập hai mươi cái chống đẩy mỗi sáng." },
+      { id: "u1-24", unit: 1, word: "prevent", pos: "v", ipa: "/prɪˈvent/", meaning: "ngăn ngừa, phòng tránh", exEn: "Vaccines help prevent dangerous infectious diseases.", exVi: "Vắc-xin giúp phòng tránh các bệnh truyền nhiễm nguy hiểm." },
+      { id: "u1-25", unit: 1, word: "properly", pos: "adv", ipa: "/ˈprɒpəli/", meaning: "một cách điều độ, hợp lý", exEn: "Make sure you warm up properly before exercising.", exVi: "Hãy đảm bảo bạn khởi động đúng cách trước khi tập." },
+      { id: "u1-26", unit: 1, word: "recipe", pos: "n", ipa: "/ˈresəpi/", meaning: "công thức nấu ăn", exEn: "I found a healthy recipe for grilled chicken.", exVi: "Tôi đã tìm thấy một công thức nấu ức gà nướng lành mạnh." },
+      { id: "u1-27", unit: 1, word: "regular", pos: "adj", ipa: "/ˈreɡjələ(r)/", meaning: "đều đặn, thường xuyên", exEn: "Regular check-ups help detect health problems early.", exVi: "Khám sức khỏe định kỳ giúp phát hiện sớm các vấn đề sức khỏe." },
+      { id: "u1-28", unit: 1, word: "spread", pos: "v/n", ipa: "/spred/", meaning: "lây lan; sự lây lan", exEn: "Wearing a mask helps stop the spread of viruses.", exVi: "Đeo khẩu trang giúp ngăn chặn sự lây lan của vi-rút." },
+      { id: "u1-29", unit: 1, word: "star jump", pos: "n", ipa: "/ˈstɑː dʒʌmp/", meaning: "động tác nhảy dang tay chân", exEn: "Star jumps are a great cardio warm-up exercise.", exVi: "Nhảy dang tay chân là bài tập khởi động tim mạch rất tốt." },
+      { id: "u1-30", unit: 1, word: "strength", pos: "n", ipa: "/streŋθ/", meaning: "sức mạnh, sự dẻo dai", exEn: "Swimming builds both stamina and muscle strength.", exVi: "Bơi lội giúp tăng cả sức bền lẫn sức mạnh cơ bắp." },
+      { id: "u1-31", unit: 1, word: "suffer from", pos: "v.p", ipa: "/ˈsʌfə(r) frəm/", meaning: "chịu đựng, mắc phải (bệnh)", exEn: "Many students suffer from stress before exams.", exVi: "Nhiều học sinh bị căng thẳng trước các kỳ thi." },
+      { id: "u1-32", unit: 1, word: "treatment", pos: "n", ipa: "/ˈtriːtmənt/", meaning: "cách điều trị, sự điều trị", exEn: "Early treatment increases the chance of full recovery.", exVi: "Điều trị sớm làm tăng cơ hội bình phục hoàn toàn." },
+      { id: "u1-33", unit: 1, word: "tuberculosis", pos: "n", ipa: "/tjuːˌbɜːkjuˈləʊsɪs/", meaning: "bệnh lao phổi", exEn: "Tuberculosis is a serious disease that affects the lungs.", exVi: "Bệnh lao là một căn bệnh nghiêm trọng ảnh hưởng đến phổi." },
+      { id: "u1-34", unit: 1, word: "virus", pos: "n", ipa: "/ˈvaɪrəs/", meaning: "vi-rút", exEn: "Antibiotics cannot kill a virus like the common flu.", exVi: "Thuốc kháng sinh không thể tiêu diệt vi-rút như cúm thông thường." },
+      { id: "u1-35", unit: 1, word: "work out", pos: "phr.v", ipa: "/ˌwɜːk ˈaʊt/", meaning: "tập thể dục", exEn: "She works out at the gym three times a week.", exVi: "Cô ấy tập thể dục ở phòng gym ba lần một tuần." },
+
+      // UNIT 2: The Generation Gap
+      { id: "u2-1", unit: 2, word: "adapt", pos: "v", ipa: "/əˈdæpt/", meaning: "thích nghi, thay đổi cho phù hợp", exEn: "Older generations sometimes find it hard to adapt to new technology.", exVi: "Thế hệ lớn tuổi đôi khi thấy khó thích nghi với công nghệ mới." },
+      { id: "u2-2", unit: 2, word: "argument", pos: "n", ipa: "/ˈɑːɡjumənt/", meaning: "cuộc tranh luận, tranh cãi", exEn: "Open communication helps avoid arguments between parents and teens.", exVi: "Giao tiếp cởi mở giúp tránh những cuộc tranh cãi giữa cha mẹ và con cái." },
+      { id: "u2-3", unit: 2, word: "belief", pos: "n", ipa: "/bɪˈliːf/", meaning: "niềm tin, tín ngưỡng", exEn: "Each generation holds different beliefs about career and family.", exVi: "Mỗi thế hệ có những niềm tin khác nhau về sự nghiệp và gia đình." },
+      { id: "u2-4", unit: 2, word: "breadwinner", pos: "n", ipa: "/ˈbredwɪnə(r)/", meaning: "người trụ cột gia đình", exEn: "In many modern families, both parents are breadwinners.", exVi: "Trong nhiều gia đình hiện đại, cả bố và mẹ đều là trụ cột kinh tế." },
+      { id: "u2-5", unit: 2, word: "characteristic", pos: "n", ipa: "/ˌkærəktəˈrɪstɪk/", meaning: "đặc điểm, đặc tính", exEn: "Creativity is a common characteristic of Gen Z.", exVi: "Sự sáng tạo là một đặc điểm chung của thế hệ Gen Z." },
+      { id: "u2-6", unit: 2, word: "conflict", pos: "n", ipa: "/ˈkɒnflɪkt/", meaning: "sự xung đột, mâu thuẫn", exEn: "Differences in values can lead to family conflict.", exVi: "Sự khác biệt về giá trị có thể dẫn đến xung đột gia đình." },
+      { id: "u2-7", unit: 2, word: "conservative", pos: "adj", ipa: "/kənˈsɜːvətɪv/", meaning: "bảo thủ, truyền thống", exEn: "My grandparents are quite conservative about clothing styles.", exVi: "Ông bà tôi khá bảo thủ về phong cách ăn mặc." },
+      { id: "u2-8", unit: 2, word: "curious", pos: "adj", ipa: "/ˈkjʊəriəs/", meaning: "tò mò, muốn tìm hiểu", exEn: "Young people are naturally curious about the digital world.", exVi: "Người trẻ vốn tò mò về thế giới kỹ thuật số." },
+      { id: "u2-9", unit: 2, word: "digital native", pos: "n.p", ipa: "/ˌdɪdʒɪtl ˈneɪtɪv/", meaning: "người sinh ra trong thời đại số", exEn: "Gen Zers are digital natives who grew up with smartphones.", exVi: "Thế hệ Z là những công dân số lớn lên cùng điện thoại thông minh." },
+      { id: "u2-10", unit: 2, word: "experience", pos: "n/v", ipa: "/ɪkˈspɪəriəns/", meaning: "kinh nghiệm; trải nghiệm", exEn: "Grandparents share valuable life experiences with their grandchildren.", exVi: "Ông bà chia sẻ những kinh nghiệm sống quý báu với con cháu." },
+      { id: "u2-11", unit: 2, word: "extended family", pos: "n.p", ipa: "/ɪkˌstendɪd ˈfæməli/", meaning: "gia đình đa thế hệ, đại gia đình", exEn: "Living in an extended family teaches children to share.", exVi: "Sống trong gia đình đa thế hệ dạy trẻ em biết chia sẻ." },
+      { id: "u2-12", unit: 2, word: "follow in sb's footsteps", pos: "idiom", ipa: "/ˈfɒləʊ ɪn ˈfʊtsteps/", meaning: "nối nghiệp, theo bước ai đó", exEn: "She didn't follow in her father's footsteps to become a doctor.", exVi: "Cô ấy không nối nghiệp cha mình để trở thành bác sĩ." },
+      { id: "u2-13", unit: 2, word: "freedom", pos: "n", ipa: "/ˈfriːdəm/", meaning: "sự tự do", exEn: "Teenagers want more freedom to make their own choices.", exVi: "Thanh thiếu niên muốn có thêm tự do để tự đưa ra lựa chọn." },
+      { id: "u2-14", unit: 2, word: "generation gap", pos: "n.p", ipa: "/ˌdʒenəˈreɪʃn ɡæp/", meaning: "khoảng cách thế hệ", exEn: "Respect and listening can bridge the generation gap.", exVi: "Sự tôn trọng và lắng nghe có thể thu hẹp khoảng cách thế hệ." },
+      { id: "u2-15", unit: 2, word: "hire", pos: "v", ipa: "/ˈhaɪə(r)/", meaning: "thuê, tuyển dụng", exEn: "Companies prefer to hire candidates who work well in teams.", exVi: "Các công ty thích tuyển những ứng viên làm việc nhóm tốt." },
+      { id: "u2-16", unit: 2, word: "honesty", pos: "n", ipa: "/ˈɒnəsti/", meaning: "tính trung thực", exEn: "Parents value honesty above almost everything else.", exVi: "Cha mẹ coi trọng sự trung thực hơn hầu hết mọi thứ khác." },
+      { id: "u2-17", unit: 2, word: "impose", pos: "v", ipa: "/ɪmˈpəʊz/", meaning: "áp đặt", exEn: "Parents shouldn't impose their career choices on their children.", exVi: "Cha mẹ không nên áp đặt lựa chọn nghề nghiệp lên con cái." },
+      { id: "u2-18", unit: 2, word: "individualism", pos: "n", ipa: "/ˌɪndɪˈvɪdʒuəlɪzəm/", meaning: "chủ nghĩa cá nhân", exEn: "Younger generations often emphasize individualism and self-expression.", exVi: "Thế hệ trẻ thường đề cao chủ nghĩa cá nhân và sự thể hiện bản thân." },
+      { id: "u2-19", unit: 2, word: "influence", pos: "v/n", ipa: "/ˈɪnfluəns/", meaning: "gây ảnh hưởng; sự ảnh hưởng", exEn: "Social media strongly influences teenagers' opinions.", exVi: "Mạng xã hội ảnh hưởng mạnh mẽ đến quan điểm của thanh thiếu niên." },
+      { id: "u2-20", unit: 2, word: "limit", pos: "v/n", ipa: "/ˈlɪmɪt/", meaning: "giới hạn, hạn chế", exEn: "Parents often limit their children's screen time on weekdays.", exVi: "Cha mẹ thường giới hạn thời gian dùng màn hình của con vào ngày thường." },
+      { id: "u2-21", unit: 2, word: "manners", pos: "n", ipa: "/ˈmænəz/", meaning: "cách cư xử, phép lịch sự", exEn: "Good table manners are important in Asian families.", exVi: "Phép lịch sự trên bàn ăn rất quan trọng trong các gia đình châu Á." },
+      { id: "u2-22", unit: 2, word: "Millennials", pos: "n", ipa: "/mɪˈleniəlz/", meaning: "thế hệ Millennials (sinh 1981–1996)", exEn: "Millennials witnessed the rapid rise of the Internet.", exVi: "Thế hệ Millennials đã chứng kiến sự phát triển nhanh chóng của Internet." },
+      { id: "u2-23", unit: 2, word: "multigenerational", pos: "adj", ipa: "/ˌmʌltidʒenəˈreɪʃənl/", meaning: "đa thế hệ", exEn: "They live in a multigenerational household with four generations.", exVi: "Họ sống trong một gia đình đa thế hệ gồm bốn thế hệ." },
+      { id: "u2-24", unit: 2, word: "nuclear family", pos: "n.p", ipa: "/ˈnjuːkliə ˈfæməli/", meaning: "gia đình hạt nhân (1–2 thế hệ)", exEn: "A nuclear family usually consists of parents and their children.", exVi: "Gia đình hạt nhân thường gồm cha mẹ và con cái." },
+      { id: "u2-25", unit: 2, word: "obey", pos: "v", ipa: "/əˈbeɪ/", meaning: "vâng lời, tuân theo", exEn: "Children are expected to obey family rules.", exVi: "Con cái được kỳ vọng sẽ tuân theo các quy tắc gia đình." },
+      { id: "u2-26", unit: 2, word: "permission", pos: "n", ipa: "/pəˈmɪʃn/", meaning: "sự cho phép", exEn: "You need your parents' permission to stay out late.", exVi: "Bạn cần sự cho phép của bố mẹ để đi chơi khuya." },
+      { id: "u2-27", unit: 2, word: "screen time", pos: "n.p", ipa: "/ˈskriːn taɪm/", meaning: "thời gian sử dụng thiết bị điện tử", exEn: "Too much screen time can harm your eyesight.", exVi: "Quá nhiều thời gian nhìn màn hình có thể gây hại cho thị lực." },
+      { id: "u2-28", unit: 2, word: "social media", pos: "n.p", ipa: "/ˌsəʊʃl ˈmiːdiə/", meaning: "mạng xã hội", exEn: "Teens use social media to connect with friends every day.", exVi: "Thanh thiếu niên dùng mạng xã hội để kết nối với bạn bè mỗi ngày." },
+      { id: "u2-29", unit: 2, word: "value", pos: "n/v", ipa: "/ˈvæljuː/", meaning: "giá trị; coi trọng", exEn: "Traditional family values are passed down over generations.", exVi: "Các giá trị gia đình truyền thống được truyền lại qua nhiều thế hệ." },
+      { id: "u2-30", unit: 2, word: "view", pos: "n", ipa: "/vjuː/", meaning: "quan điểm, góc nhìn", exEn: "Parents and teens may have different views on fashion.", exVi: "Cha mẹ và thanh thiếu niên có thể có quan điểm khác nhau về thời trang." },
+
+      // UNIT 3: Cities of the Future
+      { id: "u3-1", unit: 3, word: "article", pos: "n", ipa: "/ˈɑːtɪkl/", meaning: "bài báo", exEn: "I read an interesting article about smart cities.", exVi: "Tôi vừa đọc một bài báo thú vị về các thành phố thông minh." },
+      { id: "u3-2", unit: 3, word: "carbon footprint", pos: "n.p", ipa: "/ˌkɑːbən ˈfʊtprɪnt/", meaning: "dấu chân carbon (lượng khí thải)", exEn: "Using public transport helps reduce your carbon footprint.", exVi: "Sử dụng giao thông công cộng giúp giảm dấu chân carbon của bạn." },
+      { id: "u3-3", unit: 3, word: "card reader", pos: "n.p", ipa: "/ˈkɑːd ˌriːdə(r)/", meaning: "thiết bị đọc thẻ", exEn: "Passengers tap their tickets on the card reader at the station.", exVi: "Hành khách chạm vé vào đầu đọc thẻ tại nhà ga." },
+      { id: "u3-4", unit: 3, word: "city dweller", pos: "n.p", ipa: "/ˈsɪti ˈdwelə(r)/", meaning: "người dân thành phố", exEn: "City dwellers enjoy convenient access to hospitals and schools.", exVi: "Cư dân thành phố được tiếp cận thuận tiện với bệnh viện và trường học." },
+      { id: "u3-5", unit: 3, word: "congested", pos: "adj", ipa: "/kənˈdʒestɪd/", meaning: "tắc nghẽn, đông nghịt", exEn: "The main roads are heavily congested during rush hour.", exVi: "Các tuyến đường chính bị tắc nghẽn nghiêm trọng vào giờ cao điểm." },
+      { id: "u3-6", unit: 3, word: "cybercrime", pos: "n", ipa: "/ˈsaɪbəkraɪm/", meaning: "tội phạm mạng", exEn: "Smart cities must invest in security to prevent cybercrime.", exVi: "Các thành phố thông minh phải đầu tư vào an ninh để ngăn ngừa tội phạm mạng." },
+      { id: "u3-7", unit: 3, word: "cycle path", pos: "n.p", ipa: "/ˈsaɪkl pɑːθ/", meaning: "làn đường dành cho xe đạp", exEn: "Safe cycle paths encourage people to ride bikes to work.", exVi: "Làn đường xe đạp an toàn khuyến khích mọi người đạp xe đi làm." },
+      { id: "u3-8", unit: 3, word: "detect", pos: "v", ipa: "/dɪˈtekt/", meaning: "phát hiện, dò tìm", exEn: "Smart sensors can detect air pollution levels in real time.", exVi: "Cảm biến thông minh có thể phát hiện mức độ ô nhiễm không khí theo thời gian thực." },
+      { id: "u3-9", unit: 3, word: "eco-friendly", pos: "adj", ipa: "/ˌiːkəʊ ˈfrendli/", meaning: "thân thiện với môi trường", exEn: "Electric buses are an eco-friendly way to travel.", exVi: "Xe buýt điện là phương tiện di chuyển thân thiện với môi trường." },
+      { id: "u3-10", unit: 3, word: "efficiently", pos: "adv", ipa: "/ɪˈfɪʃntli/", meaning: "một cách hiệu quả", exEn: "AI systems help manage traffic and energy efficiently.", exVi: "Hệ thống AI giúp quản lý giao thông và năng lượng một cách hiệu quả." },
+      { id: "u3-11", unit: 3, word: "green area", pos: "n.p", ipa: "/ɡriːn ˈeəriə/", meaning: "khu vực cây xanh", exEn: "More green areas make crowded cities feel cooler.", exVi: "Nhiều mảng xanh hơn giúp các thành phố đông đúc trở nên mát mẻ hơn." },
+      { id: "u3-12", unit: 3, word: "high-rise", pos: "adj", ipa: "/ˈhaɪ raɪz/", meaning: "cao tầng, nhiều tầng", exEn: "High-rise buildings save space in densely populated cities.", exVi: "Các tòa nhà cao tầng giúp tiết kiệm diện tích ở những đô thị đông dân." },
+      { id: "u3-13", unit: 3, word: "infrastructure", pos: "n", ipa: "/ˈɪnfrəstrʌktʃə(r)/", meaning: "cơ sở hạ tầng", exEn: "Modern infrastructure is essential for urban development.", exVi: "Cơ sở hạ tầng hiện đại là thiết yếu cho sự phát triển đô thị." },
+      { id: "u3-14", unit: 3, word: "inhabitant", pos: "n", ipa: "/ɪnˈhæbɪtənt/", meaning: "cư dân", exEn: "The city's inhabitants benefit from free public Wi-Fi.", exVi: "Cư dân thành phố được hưởng lợi từ Wi-Fi công cộng miễn phí." },
+      { id: "u3-15", unit: 3, word: "innovation", pos: "n", ipa: "/ˌɪnəˈveɪʃn/", meaning: "sự đổi mới, sáng kiến", exEn: "Technological innovation is changing how cities operate.", exVi: "Đổi mới công nghệ đang thay đổi cách các thành phố vận hành." },
+      { id: "u3-16", unit: 3, word: "interact", pos: "v", ipa: "/ˌɪntərˈækt/", meaning: "tương tác", exEn: "Residents can interact with city services through mobile apps.", exVi: "Cư dân có thể tương tác với các dịch vụ đô thị qua ứng dụng di động." },
+      { id: "u3-17", unit: 3, word: "liveable", pos: "adj", ipa: "/ˈlɪvəbl/", meaning: "đáng sống", exEn: "Clean air and safe parks make a city more liveable.", exVi: "Không khí sạch và công viên an toàn khiến thành phố đáng sống hơn." },
+      { id: "u3-18", unit: 3, word: "neighbourhood", pos: "n", ipa: "/ˈneɪbəhʊd/", meaning: "khu dân cư, hàng xóm", exEn: "Our neighbourhood has a new community garden.", exVi: "Khu dân cư của chúng tôi có một khu vườn cộng đồng mới." },
+      { id: "u3-19", unit: 3, word: "operate", pos: "v", ipa: "/ˈɒpəreɪt/", meaning: "vận hành, hoạt động", exEn: "Driverless trains operate smoothly in some smart cities.", exVi: "Tàu không người lái vận hành trơn tru ở một số thành phố thông minh." },
+      { id: "u3-20", unit: 3, word: "pedestrian", pos: "n", ipa: "/pəˈdestriən/", meaning: "người đi bộ", exEn: "Walking zones are reserved only for pedestrians.", exVi: "Phố đi bộ chỉ dành riêng cho người đi bộ." },
+      { id: "u3-21", unit: 3, word: "privacy", pos: "n", ipa: "/ˈprɪvəsi/", meaning: "sự riêng tư", exEn: "Too many security cameras can raise concerns about privacy.", exVi: "Quá nhiều camera an ninh có thể gây lo ngại về quyền riêng tư." },
+      { id: "u3-22", unit: 3, word: "public transport", pos: "n.p", ipa: "/ˌpʌblɪk ˈtrænspɔːt/", meaning: "giao thông công cộng", exEn: "Expanding public transport reduces traffic jams.", exVi: "Mở rộng giao thông công cộng giúp giảm ùn tắc giao thông." },
+      { id: "u3-23", unit: 3, word: "quality of life", pos: "n.p", ipa: "/ˌkwɒləti əv ˈlaɪf/", meaning: "chất lượng cuộc sống", exEn: "Smart technology aims to improve citizens' quality of life.", exVi: "Công nghệ thông minh hướng tới nâng cao chất lượng cuộc sống của người dân." },
+      { id: "u3-24", unit: 3, word: "renewable energy", pos: "n.p", ipa: "/rɪˈnjuːəbl ˈenədʒi/", meaning: "năng lượng tái tạo", exEn: "Future cities will rely heavily on solar and wind renewable energy.", exVi: "Các thành phố tương lai sẽ dựa nhiều vào năng lượng tái tạo từ mặt trời và gió." },
+      { id: "u3-25", unit: 3, word: "roof garden", pos: "n.p", ipa: "/ˈruːf ˌɡɑːdn/", meaning: "vườn trên sân thượng", exEn: "Roof gardens help cool buildings and absorb rainwater.", exVi: "Vườn trên mái giúp làm mát tòa nhà và hấp thụ nước mưa." },
+      { id: "u3-26", unit: 3, word: "sense of community", pos: "n.p", ipa: "/sens əv kəˈmjuːnəti/", meaning: "ý thức cộng đồng", exEn: "Shared public spaces foster a strong sense of community.", exVi: "Không gian công cộng chung nuôi dưỡng ý thức cộng đồng bền chặt." },
+      { id: "u3-27", unit: 3, word: "sensor", pos: "n", ipa: "/ˈsensə(r)/", meaning: "cảm biến", exEn: "Streetlights with sensors turn on automatically at dusk.", exVi: "Đèn đường gắn cảm biến tự động bật khi trời chạng vạng." },
+      { id: "u3-28", unit: 3, word: "skyscraper", pos: "n", ipa: "/ˈskaɪskreɪpə(r)/", meaning: "tòa nhà chọc trời", exEn: "Glass skyscrapers dominate the city skyline.", exVi: "Những tòa nhà chọc trời bằng kính nổi bật trên đường chân trời thành phố." },
+      { id: "u3-29", unit: 3, word: "smart city", pos: "n.p", ipa: "/smɑːt ˈsɪti/", meaning: "thành phố thông minh", exEn: "A smart city uses data and sensors to serve its residents better.", exVi: "Thành phố thông minh dùng dữ liệu và cảm biến để phục vụ cư dân tốt hơn." },
+      { id: "u3-30", unit: 3, word: "sustainable", pos: "adj", ipa: "/səˈsteɪnəbl/", meaning: "bền vững", exEn: "Sustainable urban planning protects the environment for future generations.", exVi: "Quy hoạch đô thị bền vững bảo vệ môi trường cho các thế hệ tương lai." },
+      { id: "u3-31", unit: 3, word: "urban centre", pos: "n.p", ipa: "/ˈɜːbən ˈsentə(r)/", meaning: "trung tâm đô thị", exEn: "Many young people move to the urban centre for job opportunities.", exVi: "Nhiều người trẻ chuyển đến trung tâm đô thị để tìm cơ hội việc làm." },
+
+      // UNIT 4: ASEAN and Viet Nam
+      { id: "u4-1", unit: 4, word: "apply for", pos: "v.p", ipa: "/əˈplaɪ fɔː(r)/", meaning: "nộp đơn, ứng tuyển", exEn: "She plans to apply for the ASEAN Youth Volunteer Programme.", exVi: "Cô ấy dự định nộp đơn tham gia Chương trình Tình nguyện Thanh niên ASEAN." },
+      { id: "u4-2", unit: 4, word: "aware of", pos: "adj.p", ipa: "/əˈweər əv/", meaning: "nhận thức về", exEn: "Students should be aware of regional cultural diversity.", exVi: "Học sinh nên nhận thức rõ về sự đa dạng văn hóa khu vực." },
+      { id: "u4-3", unit: 4, word: "benefit", pos: "n/v", ipa: "/ˈbenɪfɪt/", meaning: "lợi ích; hưởng lợi", exEn: "Member countries gain economic benefits from ASEAN trade.", exVi: "Các nước thành viên thu được lợi ích kinh tế từ thương mại ASEAN." },
+      { id: "u4-4", unit: 4, word: "celebration", pos: "n", ipa: "/ˌselɪˈbreɪʃn/", meaning: "lễ kỷ niệm, lễ tổ chức", exEn: "The ASEAN Day celebration included traditional music and dance.", exVi: "Lễ kỷ niệm Ngày ASEAN bao gồm âm nhạc và múa truyền thống." },
+      { id: "u4-5", unit: 4, word: "charity", pos: "n", ipa: "/ˈtʃærəti/", meaning: "từ thiện, tổ chức từ thiện", exEn: "Our school organized a charity event to support flood victims.", exVi: "Trường chúng tôi đã tổ chức sự kiện từ thiện để hỗ trợ nạn nhân lũ lụt." },
+      { id: "u4-6", unit: 4, word: "collaboration", pos: "n", ipa: "/kəˌlæbəˈreɪʃn/", meaning: "sự hợp tác, cộng tác", exEn: "International collaboration is key to solving climate issues.", exVi: "Hợp tác quốc tế là chìa khóa để giải quyết các vấn đề khí hậu." },
+      { id: "u4-7", unit: 4, word: "community", pos: "n", ipa: "/kəˈmjuːnəti/", meaning: "cộng đồng", exEn: "ASEAN aims to build a peaceful and prosperous community.", exVi: "ASEAN hướng tới xây dựng một cộng đồng hòa bình và thịnh vượng." },
+      { id: "u4-8", unit: 4, word: "compliment", pos: "n/v", ipa: "/ˈkɒmplɪmənt/", meaning: "lời khen; khen ngợi", exEn: "He paid her a compliment on her fluent presentation.", exVi: "Anh ấy dành lời khen cho bài thuyết trình trôi chảy của cô ấy." },
+      { id: "u4-9", unit: 4, word: "contribution", pos: "n", ipa: "/ˌkɒntrɪˈbjuːʃn/", meaning: "sự đóng góp, cống hiến", exEn: "Viet Nam has made significant contributions to ASEAN stability.", exVi: "Việt Nam đã có những đóng góp quan trọng cho sự ổn định của ASEAN." },
+      { id: "u4-10", unit: 4, word: "cooperation", pos: "n", ipa: "/kəʊˌɒpəˈreɪʃn/", meaning: "sự hợp tác", exEn: "Cultural cooperation strengthens friendship among member states.", exVi: "Hợp tác văn hóa thắt chặt tình hữu nghị giữa các quốc gia thành viên." },
+      { id: "u4-11", unit: 4, word: "coordinate", pos: "v", ipa: "/kəʊˈɔːdɪneɪt/", meaning: "phối hợp, điều phối", exEn: "Volunteers coordinate activities across ten countries.", exVi: "Các tình nguyện viên điều phối hoạt động trên khắp mười quốc gia." },
+      { id: "u4-12", unit: 4, word: "cultural exchange", pos: "n.p", ipa: "/ˈkʌltʃərəl ɪksˈtʃeɪndʒ/", meaning: "trao đổi văn hóa", exEn: "Youth cultural exchange programmes build mutual understanding.", exVi: "Các chương trình giao lưu văn hóa thanh niên xây dựng sự thấu hiểu lẫn nhau." },
+      { id: "u4-13", unit: 4, word: "current", pos: "adj", ipa: "/ˈkʌrənt/", meaning: "hiện tại, đương đại", exEn: "Students discussed current issues in Southeast Asia.", exVi: "Học sinh đã thảo luận về các vấn đề hiện tại ở Đông Nam Á." },
+      { id: "u4-14", unit: 4, word: "development", pos: "n", ipa: "/dɪˈveləpmənt/", meaning: "sự phát triển", exEn: "Education plays a vital role in sustainable development.", exVi: "Giáo dục đóng vai trò thiết yếu trong sự phát triển bền vững." },
+      { id: "u4-15", unit: 4, word: "eye-opening", pos: "adj", ipa: "/ˈaɪ ˌəʊpənɪŋ/", meaning: "mở mang tầm mắt", exEn: "Visiting Singapore was an eye-opening experience for me.", exVi: "Chuyến thăm Singapore là một trải nghiệm mở mang tầm mắt đối với tôi." },
+      { id: "u4-16", unit: 4, word: "honour", pos: "v/n", ipa: "/ˈɒnə(r)/", meaning: "tôn vinh, kính trọng; danh dự", exEn: "The festival honours traditional heroes and local heritage.", exVi: "Lễ hội tôn vinh các anh hùng truyền thống và di sản địa phương." },
+      { id: "u4-17", unit: 4, word: "issue", pos: "n", ipa: "/ˈɪʃuː/", meaning: "vấn đề", exEn: "Regional leaders met to discuss environmental issues.", exVi: "Các nhà lãnh đạo khu vực đã gặp nhau để thảo luận các vấn đề môi trường." },
+      { id: "u4-18", unit: 4, word: "leadership skills", pos: "n.p", ipa: "/ˈliːdəʃɪp skɪlz/", meaning: "kỹ năng lãnh đạo", exEn: "Joining youth clubs helps develop strong leadership skills.", exVi: "Tham gia câu lạc bộ thanh niên giúp phát triển kỹ năng lãnh đạo." },
+      { id: "u4-19", unit: 4, word: "live-stream", pos: "v", ipa: "/ˈlaɪv striːm/", meaning: "phát sóng trực tiếp", exEn: "The opening ceremony was live-streamed to students across ASEAN.", exVi: "Lễ khai mạc được phát trực tiếp tới học sinh trên toàn ASEAN." },
+      { id: "u4-20", unit: 4, word: "opportunity", pos: "n", ipa: "/ˌɒpəˈtjuːnəti/", meaning: "cơ hội", exEn: "ASEAN scholarships offer great opportunities to study abroad.", exVi: "Học bổng ASEAN mang lại cơ hội tuyệt vời để du học." },
+      { id: "u4-21", unit: 4, word: "politics", pos: "n", ipa: "/ˈpɒlɪtɪks/", meaning: "chính trị", exEn: "ASEAN promotes cooperation in economics, culture, and politics.", exVi: "ASEAN thúc đẩy hợp tác về kinh tế, văn hóa và chính trị." },
+      { id: "u4-22", unit: 4, word: "promote", pos: "v", ipa: "/prəˈməʊt/", meaning: "thúc đẩy, quảng bá", exEn: "The campaign aims to promote peace and regional unity.", exVi: "Chiến dịch nhằm thúc đẩy hòa bình và đoàn kết khu vực." },
+      { id: "u4-23", unit: 4, word: "proposal", pos: "n", ipa: "/prəˈpəʊzl/", meaning: "bản đề xuất, lời đề nghị", exEn: "Our team submitted a proposal for a green school project.", exVi: "Nhóm chúng tôi đã nộp bản đề xuất cho dự án trường học xanh." },
+      { id: "u4-24", unit: 4, word: "propose", pos: "v", ipa: "/prəˈpəʊz/", meaning: "đề xuất", exEn: "They proposed holding an online ASEAN quiz competition.", exVi: "Họ đề xuất tổ chức một cuộc thi đố vui ASEAN trực tuyến." },
+      { id: "u4-25", unit: 4, word: "qualify", pos: "v", ipa: "/ˈkwɒlɪfaɪ/", meaning: "đủ tiêu chuẩn, đủ điều kiện", exEn: "To qualify for the scholarship, you need good English skills.", exVi: "Để đủ điều kiện nhận học bổng, bạn cần có kỹ năng tiếng Anh tốt." },
+      { id: "u4-26", unit: 4, word: "region", pos: "n", ipa: "/ˈriːdʒən/", meaning: "khu vực, vùng", exEn: "Southeast Asia is a rapidly growing economic region.", exVi: "Đông Nam Á là một khu vực kinh tế phát triển nhanh chóng." },
+      { id: "u4-27", unit: 4, word: "relation", pos: "n", ipa: "/rɪˈleɪʃn/", meaning: "mối quan hệ", exEn: "Viet Nam maintains friendly relations with all ASEAN neighbours.", exVi: "Việt Nam duy trì mối quan hệ hữu nghị với tất cả các nước láng giềng ASEAN." },
+      { id: "u4-28", unit: 4, word: "represent", pos: "v", ipa: "/ˌreprɪˈzent/", meaning: "đại diện, tượng trưng", exEn: "The ten stalks of rice represent the ten ASEAN member states.", exVi: "Mười bông lúa tượng trưng cho mười quốc gia thành viên ASEAN." },
+      { id: "u4-29", unit: 4, word: "representative", pos: "n", ipa: "/ˌreprɪˈzentətɪv/", meaning: "người đại diện", exEn: "Each school sent two student representatives to the forum.", exVi: "Mỗi trường cử hai học sinh đại diện tham dự diễn đàn." },
+      { id: "u4-30", unit: 4, word: "scholarship", pos: "n", ipa: "/ˈskɒləʃɪp/", meaning: "học bổng", exEn: "He won a full scholarship to study in Singapore.", exVi: "Anh ấy đã giành được học bổng toàn phần để học tại Singapore." },
+      { id: "u4-31", unit: 4, word: "strengthen", pos: "v", ipa: "/ˈstreŋθn/", meaning: "tăng cường, củng cố", exEn: "Student exchanges help strengthen ties between nations.", exVi: "Trao đổi sinh viên giúp thắt chặt mối quan hệ giữa các quốc gia." },
+      { id: "u4-32", unit: 4, word: "support", pos: "v/n", ipa: "/səˈpɔːt/", meaning: "hỗ trợ, ủng hộ", exEn: "ASEAN members support each other in times of natural disasters.", exVi: "Các thành viên ASEAN hỗ trợ lẫn nhau khi xảy ra thiên tai." },
+      { id: "u4-33", unit: 4, word: "take part in", pos: "v.p", ipa: "/ˌteɪk ˈpɑːt ɪn/", meaning: "tham gia vào", exEn: "Over 200 students took part in the ASEAN cultural festival.", exVi: "Hơn 200 học sinh đã tham gia lễ hội văn hóa ASEAN." },
+      { id: "u4-34", unit: 4, word: "volunteer", pos: "n/v", ipa: "/ˌvɒlənˈtɪə(r)/", meaning: "tình nguyện viên; tình nguyện", exEn: "She works as a volunteer teaching English in rural areas.", exVi: "Cô ấy làm tình nguyện viên dạy tiếng Anh ở vùng nông thôn." },
+      { id: "u4-35", unit: 4, word: "youth", pos: "n", ipa: "/juːθ/", meaning: "tuổi trẻ, thanh niên", exEn: "ASEAN youth play an active role in shaping the region's future.", exVi: "Thanh niên ASEAN đóng vai trò tích cực trong việc định hình tương lai khu vực." }
+    ];
+
+    const UNITS_META = [
+      { id: "all", label: "Tất cả", badge: "badge-u1" },
+      { id: 1, label: "Unit 1: Healthy Life", badge: "badge-u1" },
+      { id: 2, label: "Unit 2: Generation Gap", badge: "badge-u2" },
+      { id: 3, label: "Unit 3: Future Cities", badge: "badge-u3" },
+      { id: 4, label: "Unit 4: ASEAN & VN", badge: "badge-u4" },
+      { id: "review", label: "Cần ôn lại", badge: "badge-u2" }
+    ];
+
+    const STORAGE_KEY = "gs11_u1_u4_progress_v1";
+    const THEME_KEY = "gs11_theme_v1";
+
+    let state = {
+      mode: "quiz",
+      unitFilter: "all",
+      deck: [...VOCAB_DATA],
+      cardIndex: 0,
+      isFlipped: false,
+      enToVi: true,
+      progress: {},
+      searchQuery: "",
+      quiz: {
+        type: "en-vi",
+        lengthPref: "10",
+        queue: [],
+        qIndex: 0,
+        currentItem: null,
+        options: [],
+        answered: false,
+        score: 0,
+        total: 0,
+        streak: 0,
+        wrongItems: [],
+        finished: false
+      }
+    };
+
+    let isChristmas = true;
+
+    function initSnow() {
+      const container = document.getElementById("snow-container");
+      if (!container) return;
+      const symbols = ["❄", "✦", "❅", "✶"];
+      const flakes = [];
+      for (let i = 0; i < 18; i++) {
+        const left = (i * 5.7) % 100;
+        const dur = 7 + (i % 6) * 1.6;
+        const delay = -(i * 0.9);
+        const cls = i % 3 === 0 ? "snowflake" : i % 3 === 1 ? "snowflake alt" : "snowflake gold";
+        const sym = symbols[i % symbols.length];
+        flakes.push(`<span class="${cls}" style="left:${left}%; animation-duration:${dur}s; animation-delay:${delay}s; font-size:${0.75 + (i % 4) * 0.2}rem;">${sym}</span>`);
+      }
+      container.innerHTML = flakes.join("");
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("theme-christmas", isChristmas);
+      document.getElementById("theme-toggle-label").textContent = isChristmas ? "🎄 Noel" : "☀️ Mặc định";
+      document.getElementById("brand-emoji").textContent = isChristmas ? "🎄" : "🎓";
+    }
+
+    function loadTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "classic") isChristmas = false;
+        else isChristmas = true;
+      } catch (e) {}
+      applyTheme();
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") state.progress = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {}
+    }
+
+    function getFilteredItems() {
+      if (state.unitFilter === "all") return [...VOCAB_DATA];
+      if (state.unitFilter === "review") return VOCAB_DATA.filter(i => state.progress[i.id] === "review");
+      return VOCAB_DATA.filter(i => i.unit === state.unitFilter);
+    }
+
+    function rebuildDeck(preserveOrder = false) {
+      state.deck = getFilteredItems();
+      if (!preserveOrder) state.cardIndex = 0;
+      else if (state.cardIndex >= state.deck.length) state.cardIndex = Math.max(0, state.deck.length - 1);
+      state.isFlipped = false;
+    }
+
+    function speakWord(text) {
+      if (!text || typeof window.speechSynthesis === "undefined") return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang && v.lang.startsWith("en-GB")) || voices.find(v => v.lang && v.lang.startsWith("en"));
+        if (enVoice) utter.voice = enVoice;
+        utter.lang = "en-US";
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function getUnitBadgeClass(unitNum) {
+      const meta = UNITS_META.find(u => u.id === unitNum);
+      return meta ? meta.badge : "badge-pos";
+    }
+
+    function renderUnitFilters() {
+      const container = document.getElementById("unit-filters");
+      const reviewCount = VOCAB_DATA.filter(i => state.progress[i.id] === "review").length;
+      container.innerHTML = UNITS_META.map(u => {
+        const isActive = state.unitFilter === u.id;
+        let count = u.id === "all" ? VOCAB_DATA.length : u.id === "review" ? reviewCount : VOCAB_DATA.filter(i => i.unit === u.id).length;
+        return `<button type="button" data-unit="${u.id}" class="unit-pill ${isActive ? "active" : ""}"><span>${u.label}</span><span class="unit-pill-count">${count}</span></button>`;
+      }).join("");
+      container.querySelectorAll(".unit-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.unit;
+          state.unitFilter = (val === "all" || val === "review") ? val : Number(val);
+          rebuildDeck();
+          if (state.mode === "quiz") startQuizSession();
+          renderAll();
+        });
+      });
+    }
+
+    function renderProgressStats() {
+      const scope = state.unitFilter === "review" ? VOCAB_DATA : getFilteredItems();
+      const total = scope.length;
+      const mastered = scope.filter(i => state.progress[i.id] === "mastered").length;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      document.getElementById("mastery-bar").style.width = `${pct}%`;
+      document.getElementById("mastery-text").textContent = `${mastered} / ${total} đã thuộc (${pct}%)`;
+    }
+
+    function renderFlashcard() {
+      const emptyEl = document.getElementById("flashcard-empty");
+      const stageEl = document.getElementById("flashcard-stage");
+      const controlsEl = document.getElementById("flashcard-controls");
+      const counterEl = document.getElementById("card-counter");
+      const statusBadge = document.getElementById("card-status-badge");
+
+      if (state.deck.length === 0) {
+        emptyEl.classList.remove("hidden");
+        stageEl.classList.add("hidden");
+        controlsEl.classList.add("hidden");
+        counterEl.textContent = "0 / 0";
+        statusBadge.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      stageEl.classList.remove("hidden");
+      controlsEl.classList.remove("hidden");
+
+      const item = state.deck[state.cardIndex];
+      counterEl.textContent = `${state.cardIndex + 1} / ${state.deck.length}`;
+
+      const st = state.progress[item.id];
+      if (st === "mastered") {
+        statusBadge.textContent = "Đã thuộc";
+        statusBadge.className = "badge badge-u1";
+      } else if (st === "review") {
+        statusBadge.textContent = "Cần ôn lại";
+        statusBadge.className = "badge badge-u2";
+      } else {
+        statusBadge.className = "hidden";
+      }
+
+      const inner = document.getElementById("flashcard-inner");
+      if (state.isFlipped) inner.classList.add("rotate-y-180");
+      else inner.classList.remove("rotate-y-180");
+
+      const frontUnit = document.getElementById("front-unit-badge");
+      frontUnit.textContent = `Unit ${item.unit}`;
+      frontUnit.className = `badge ${getUnitBadgeClass(item.unit)}`;
+      document.getElementById("front-pos-badge").textContent = item.pos;
+      document.getElementById("back-unit-badge").textContent = `Unit ${item.unit} • ${item.pos}`;
+
+      if (state.enToVi) {
+        document.getElementById("front-main-text").textContent = item.word;
+        document.getElementById("front-sub-text").textContent = item.ipa;
+        document.getElementById("speak-front-btn").classList.remove("hidden");
+        document.getElementById("back-main-text").textContent = item.meaning;
+        document.getElementById("back-sub-text").textContent = `${item.word} (${item.pos}) • ${item.ipa}`;
+      } else {
+        document.getElementById("front-main-text").textContent = item.meaning;
+        document.getElementById("front-sub-text").textContent = `(${item.pos})`;
+        document.getElementById("speak-front-btn").classList.add("hidden");
+        document.getElementById("back-main-text").textContent = item.word;
+        document.getElementById("back-sub-text").textContent = `${item.ipa} • ${item.meaning}`;
+      }
+
+      document.getElementById("back-example-en").textContent = item.exEn;
+      document.getElementById("back-example-vi").textContent = item.exVi;
+      document.getElementById("swap-dir-label").textContent = state.enToVi ? "Anh → Việt" : "Việt → Anh";
+    }
+
+    function buildClozeSentence(item) {
+      const escaped = item.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(`\\b${escaped}[a-z]*\\b`, "i");
+      if (regex.test(item.exEn)) return item.exEn.replace(regex, "________");
+      return `${item.exEn} (________)`;
+    }
+
+    function startQuizSession() {
+      const pool = getFilteredItems();
+      const effectivePool = pool.length >= 1 ? pool : VOCAB_DATA;
+      const shuffled = [...effectivePool].sort(() => Math.random() - 0.5);
+      const len = state.quiz.lengthPref === "all" ? shuffled.length : Math.min(Number(state.quiz.lengthPref), shuffled.length);
+
+      state.quiz.queue = shuffled.slice(0, len);
+      state.quiz.qIndex = 0;
+      state.quiz.score = 0;
+      state.quiz.total = 0;
+      state.quiz.streak = 0;
+      state.quiz.wrongItems = [];
+      state.quiz.finished = false;
+      loadQuizQuestion();
+    }
+
+    function loadQuizQuestion() {
+      const q = state.quiz;
+      if (q.qIndex >= q.queue.length) {
+        q.finished = true;
+        renderQuiz();
+        return;
+      }
+      const target = q.queue[q.qIndex];
+      const distractors = [];
+      const candidates = VOCAB_DATA.filter(i => i.id !== target.id);
+      while (distractors.length < 3 && candidates.length > 0) {
+        const idx = Math.floor(Math.random() * candidates.length);
+        distractors.push(candidates.splice(idx, 1)[0]);
+      }
+      q.currentItem = target;
+      q.options = [target, ...distractors].sort(() => Math.random() - 0.5);
+      q.answered = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const q = state.quiz;
+      if (q.queue.length === 0 && !q.finished) {
+        startQuizSession();
+        return;
+      }
+
+      const quizCard = document.getElementById("quiz-card");
+      const summaryEl = document.getElementById("quiz-summary");
+      document.getElementById("quiz-score").textContent = `${q.score} / ${q.total}`;
+      document.getElementById("quiz-streak").textContent = `${q.streak} 🔥`;
+      document.getElementById("quiz-type-select").value = q.type;
+      document.getElementById("quiz-length-select").value = q.lengthPref;
+
+      const totalCount = q.queue.length || 1;
+      const pct = q.finished ? 100 : Math.round((q.qIndex / totalCount) * 100);
+      document.getElementById("quiz-progress-bar").style.width = `${pct}%`;
+
+      if (q.finished) {
+        document.getElementById("quiz-progress-label").textContent = `Hoàn tất ${totalCount} / ${totalCount}`;
+        quizCard.classList.add("hidden");
+        summaryEl.classList.remove("hidden");
+        const acc = q.total > 0 ? Math.round((q.score / q.total) * 100) : 0;
+        document.getElementById("summary-correct").textContent = q.score;
+        document.getElementById("summary-wrong").textContent = q.wrongItems.length;
+        document.getElementById("summary-accuracy").textContent = `${acc}%`;
+        document.getElementById("quiz-summary-subtitle").textContent = acc >= 80
+          ? "Tuyệt vời! Bạn đã nắm rất chắc phần từ vựng này."
+          : "Bạn đã hoàn thành lượt kiểm tra. Hãy ôn lại các từ sai bên dưới nhé!";
+
+        const wrongSec = document.getElementById("summary-wrong-section");
+        const wrongList = document.getElementById("summary-wrong-list");
+        const reviewBtn = document.getElementById("summary-review-flashcard-btn");
+
+        if (q.wrongItems.length > 0) {
+          wrongSec.classList.remove("hidden");
+          reviewBtn.classList.remove("hidden");
+          wrongList.innerHTML = q.wrongItems.map(item => `
+            <div style="padding:0.75rem; border-radius:0.75rem; background:var(--rose-soft); border:1px solid #fecdd3; text-align:left;">
+              <div style="display:flex; justify-content:space-between; gap:0.5rem;">
+                <strong style="font-size:0.875rem;">${item.word} <span style="font-weight:400; color:var(--muted);">(${item.pos})</span></strong>
+                <span style="font-size:0.75rem; font-family:monospace; color:var(--indigo);">${item.ipa}</span>
+              </div>
+              <p style="font-size:0.8rem; color:#334155; margin-top:0.2rem;">${item.meaning}</p>
+            </div>
+          `).join("");
+        } else {
+          wrongSec.classList.add("hidden");
+          reviewBtn.classList.add("hidden");
+        }
+        return;
+      }
+
+      summaryEl.classList.add("hidden");
+      quizCard.classList.remove("hidden");
+      document.getElementById("quiz-progress-label").textContent = `Câu ${q.qIndex + 1} / ${totalCount}`;
+
+      const item = q.currentItem;
+      const badge = document.getElementById("quiz-unit-badge");
+      badge.textContent = `Unit ${item.unit} • ${item.pos}`;
+      badge.className = `badge ${getUnitBadgeClass(item.unit)}`;
+
+      const speakBtn = document.getElementById("quiz-speak-btn");
+      const promptLabel = document.getElementById("quiz-prompt-label");
+      const qEl = document.getElementById("quiz-question");
+      const subEl = document.getElementById("quiz-sub");
+
+      if (q.type === "en-vi") {
+        promptLabel.textContent = "Chọn nghĩa tiếng Việt đúng nhất";
+        qEl.textContent = item.word;
+        qEl.style.fontSize = "1.75rem";
+        subEl.textContent = item.ipa;
+        speakBtn.classList.remove("hidden");
+      } else if (q.type === "vi-en") {
+        promptLabel.textContent = "Chọn từ tiếng Anh tương ứng";
+        qEl.textContent = item.meaning;
+        qEl.style.fontSize = "1.6rem";
+        subEl.textContent = `Loại từ: (${item.pos})`;
+        speakBtn.classList.add("hidden");
+      } else {
+        promptLabel.textContent = "Chọn từ đúng để điền vào chỗ trống";
+        qEl.textContent = buildClozeSentence(item);
+        qEl.style.fontSize = "1.15rem";
+        subEl.textContent = item.exVi;
+        speakBtn.classList.add("hidden");
+      }
+
+      const optionsEl = document.getElementById("quiz-options");
+      optionsEl.innerHTML = q.options.map((opt, idx) => {
+        const label = q.type === "en-vi" ? opt.meaning : `${opt.word} <span style="font-size:0.75rem; font-family:monospace; color:#94a3b8; font-weight:400;">${opt.ipa}</span>`;
+        return `<button type="button" data-opt-id="${opt.id}" class="quiz-opt-btn"><span class="opt-letter">${String.fromCharCode(65 + idx)}</span><span>${label}</span></button>`;
+      }).join("");
+
+      document.getElementById("quiz-feedback").classList.add("hidden");
+      document.getElementById("quiz-next-btn").classList.add("hidden");
+
+      optionsEl.querySelectorAll(".quiz-opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleQuizAnswer(btn.dataset.optId));
+      });
+    }
+
+    function handleQuizAnswer(selectedId) {
+      if (state.quiz.answered || state.quiz.finished) return;
+      state.quiz.answered = true;
+      state.quiz.total += 1;
+
+      const item = state.quiz.currentItem;
+      const correctId = item.id;
+      const isCorrect = selectedId === correctId;
+
+      if (isCorrect) {
+        state.quiz.score += 1;
+        state.quiz.streak += 1;
+        state.progress[correctId] = "mastered";
+      } else {
+        state.quiz.streak = 0;
+        state.progress[correctId] = "review";
+        if (!state.quiz.wrongItems.some(w => w.id === correctId)) state.quiz.wrongItems.push(item);
+      }
+      saveProgress();
+      renderProgressStats();
+      renderUnitFilters();
+
+      document.getElementById("quiz-score").textContent = `${state.quiz.score} / ${state.quiz.total}`;
+      document.getElementById("quiz-streak").textContent = `${state.quiz.streak} 🔥`;
+
+      document.querySelectorAll(".quiz-opt-btn").forEach(btn => {
+        btn.disabled = true;
+        const oid = btn.dataset.optId;
+        if (oid === correctId) btn.classList.add("correct");
+        else if (oid === selectedId) btn.classList.add("wrong");
+        else btn.classList.add("dimmed");
+      });
+
+      const fb = document.getElementById("quiz-feedback");
+      fb.classList.remove("hidden");
+      if (isCorrect) {
+        fb.className = "feedback-box feedback-ok";
+        fb.innerHTML = `<div style="font-weight:700;">Chính xác! 🎉 (Đã đánh dấu Đã thuộc)</div><div><strong>${item.word}</strong> ${item.ipa} — ${item.meaning}</div><div style="font-size:0.8rem; font-style:italic; margin-top:0.2rem;">${item.exEn}</div>`;
+      } else {
+        fb.className = "feedback-box feedback-err";
+        fb.innerHTML = `<div style="font-weight:700;">Chưa đúng rồi! (Đã thêm vào Cần ôn lại)</div><div>Đáp án đúng: <strong>${item.word}</strong> ${item.ipa} — ${item.meaning}</div><div style="font-size:0.8rem; font-style:italic; margin-top:0.2rem;">${item.exEn}</div>`;
+      }
+
+      const isLast = state.quiz.qIndex + 1 >= state.quiz.queue.length;
+      document.getElementById("quiz-next-label").textContent = isLast ? "Xem kết quả" : "Câu tiếp theo";
+      document.getElementById("quiz-next-btn").classList.remove("hidden");
+    }
+
+    function renderWordList() {
+      const items = getFilteredItems();
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = q ? items.filter(i => i.word.toLowerCase().includes(q) || i.meaning.toLowerCase().includes(q)) : items;
+
+      document.getElementById("list-count").textContent = `Hiển thị ${filtered.length} từ`;
+      const container = document.getElementById("word-list-container");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--muted);">Không tìm thấy từ vựng phù hợp.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const st = state.progress[item.id];
+        const stCls = st === "mastered" ? "badge-u1" : st === "review" ? "badge-u2" : "badge-pos";
+        const stLabel = st === "mastered" ? "Đã thuộc" : st === "review" ? "Ôn lại" : "Chưa học";
+        return `
+          <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.55rem;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+                  <strong style="font-size:1rem;">${item.word}</strong>
+                  <span style="font-size:0.75rem; color:var(--muted);">(${item.pos})</span>
+                  <span style="font-size:0.75rem; font-family:monospace; color:var(--indigo);">${item.ipa}</span>
+                </div>
+                <p style="font-size:0.9rem; font-weight:600; color:#334155; margin-top:0.2rem;">${item.meaning}</p>
+              </div>
+              <button type="button" data-speak="${item.word.replace(/"/g, '&quot;')}" class="list-speak-btn btn-sm" style="background:var(--indigo-soft); color:var(--indigo-dark); border:none;" title="Nghe phát âm">🔊</button>
+            </div>
+            <p style="font-size:0.78rem; color:var(--muted); font-style:italic;">${item.exEn}</p>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding-top:0.45rem; border-top:1px solid #f1f5f9;">
+              <span class="badge ${getUnitBadgeClass(item.unit)}">Unit ${item.unit}</span>
+              <button type="button" data-toggle-id="${item.id}" class="list-toggle-btn badge ${stCls}">${stLabel}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".list-speak-btn").forEach(btn => btn.addEventListener("click", () => speakWord(btn.dataset.speak)));
+      container.querySelectorAll(".list-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggleId;
+          const cur = state.progress[id];
+          if (!cur) state.progress[id] = "mastered";
+          else if (cur === "mastered") state.progress[id] = "review";
+          else delete state.progress[id];
+          saveProgress();
+          renderAll();
+        });
+      });
+    }
+
+    function renderModeTabs() {
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === state.mode);
+      });
+      document.getElementById("view-flashcard").classList.toggle("hidden", state.mode !== "flashcard");
+      document.getElementById("view-quiz").classList.toggle("hidden", state.mode !== "quiz");
+      document.getElementById("view-list").classList.toggle("hidden", state.mode !== "list");
+    }
+
+    function renderAll() {
+      renderModeTabs();
+      renderUnitFilters();
+      renderProgressStats();
+      if (state.mode === "flashcard") renderFlashcard();
+      else if (state.mode === "quiz") renderQuiz();
+      else if (state.mode === "list") renderWordList();
+    }
+
+    function nextCard() {
+      if (state.deck.length === 0) return;
+      state.cardIndex = (state.cardIndex + 1) % state.deck.length;
+      state.isFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (state.deck.length === 0) return;
+      state.cardIndex = (state.cardIndex - 1 + state.deck.length) % state.deck.length;
+      state.isFlipped = false;
+      renderFlashcard();
+    }
+
+    function markCard(status) {
+      if (state.deck.length === 0) return;
+      const item = state.deck[state.cardIndex];
+      state.progress[item.id] = status;
+      saveProgress();
+      if (state.unitFilter === "review" && status === "mastered") rebuildDeck(true);
+      else state.cardIndex = (state.cardIndex + 1) % state.deck.length;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        if (state.mode === "quiz" && state.quiz.queue.length === 0) startQuizSession();
+        renderAll();
+      });
+    });
+
+    const fcInner = document.getElementById("flashcard-inner");
+    let touchStartX = 0, touchStartY = 0;
+    fcInner.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }
+    }, { passive: true });
+    fcInner.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length === 1) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) nextCard();
+          else prevCard();
+        }
+      }
+    }, { passive: true });
+    fcInner.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      state.isFlipped = !state.isFlipped;
+      renderFlashcard();
+    });
+
+    document.getElementById("flip-card-btn").addEventListener("click", () => { state.isFlipped = !state.isFlipped; renderFlashcard(); });
+    document.getElementById("next-card-btn").addEventListener("click", nextCard);
+    document.getElementById("prev-card-btn").addEventListener("click", prevCard);
+    document.getElementById("mark-review-btn").addEventListener("click", () => markCard("review"));
+    document.getElementById("mark-mastered-btn").addEventListener("click", () => markCard("mastered"));
+    document.getElementById("speak-front-btn").addEventListener("click", (e) => { e.stopPropagation(); if (state.deck[state.cardIndex]) speakWord(state.deck[state.cardIndex].word); });
+    document.getElementById("speak-back-btn").addEventListener("click", (e) => { e.stopPropagation(); if (state.deck[state.cardIndex]) speakWord(state.deck[state.cardIndex].word); });
+    document.getElementById("shuffle-btn").addEventListener("click", () => {
+      state.deck = [...state.deck].sort(() => Math.random() - 0.5);
+      state.cardIndex = 0; state.isFlipped = false; renderFlashcard();
+    });
+    document.getElementById("swap-dir-btn").addEventListener("click", () => { state.enToVi = !state.enToVi; state.isFlipped = false; renderFlashcard(); });
+    document.getElementById("back-to-all-btn").addEventListener("click", () => { state.unitFilter = "all"; rebuildDeck(); renderAll(); });
+
+    document.getElementById("quiz-next-btn").addEventListener("click", () => { state.quiz.qIndex += 1; loadQuizQuestion(); });
+    document.getElementById("quiz-restart-btn").addEventListener("click", startQuizSession);
+    document.getElementById("summary-retry-btn").addEventListener("click", startQuizSession);
+    document.getElementById("summary-review-flashcard-btn").addEventListener("click", () => {
+      state.unitFilter = "review"; state.mode = "flashcard"; rebuildDeck(); renderAll();
+    });
+    document.getElementById("quiz-type-select").addEventListener("change", (e) => { state.quiz.type = e.target.value; startQuizSession(); });
+    document.getElementById("quiz-length-select").addEventListener("change", (e) => { state.quiz.lengthPref = e.target.value; startQuizSession(); });
+    document.getElementById("quiz-speak-btn").addEventListener("click", () => { if (state.quiz.currentItem) speakWord(state.quiz.currentItem.word); });
+
+    document.getElementById("list-search").addEventListener("input", (e) => { state.searchQuery = e.target.value; renderWordList(); });
+    document.getElementById("reset-progress-btn").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("hidden"));
+    document.getElementById("cancel-reset-btn").addEventListener("click", () => document.getElementById("reset-modal").classList.add("hidden"));
+    document.getElementById("confirm-reset-btn").addEventListener("click", () => {
+      state.progress = {}; saveProgress();
+      document.getElementById("reset-modal").classList.add("hidden");
+      rebuildDeck(); renderAll();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+      if (state.mode === "flashcard") {
+        if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); state.isFlipped = !state.isFlipped; renderFlashcard(); }
+        else if (e.code === "ArrowRight") { e.preventDefault(); nextCard(); }
+        else if (e.code === "ArrowLeft") { e.preventDefault(); prevCard(); }
+        else if (e.key === "1") markCard("review");
+        else if (e.key === "2") markCard("mastered");
+        else if (e.key.toLowerCase() === "s" && state.deck[state.cardIndex]) speakWord(state.deck[state.cardIndex].word);
+      } else if (state.mode === "quiz" && !state.quiz.finished) {
+        const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+        const idx = keyMap[e.key.toLowerCase()];
+        if (idx !== undefined && !state.quiz.answered && state.quiz.options[idx]) handleQuizAnswer(state.quiz.options[idx].id);
+        else if ((e.code === "Enter" || e.code === "Space") && state.quiz.answered) {
+          e.preventDefault(); state.quiz.qIndex += 1; loadQuizQuestion();
+        } else if (e.key.toLowerCase() === "s" && state.quiz.currentItem) speakWord(state.quiz.currentItem.word);
+      }
+    });
+
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      isChristmas = !isChristmas;
+      try { localStorage.setItem(THEME_KEY, isChristmas ? "christmas" : "classic"); } catch (e) {}
+      applyTheme();
+    });
+
+    initSnow();
+    loadTheme();
+    loadProgress();
+    rebuildDeck();
+    renderAll();
+  </script>
+</body>
+</html>
